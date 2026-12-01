@@ -1,0 +1,353 @@
+{
+  "services": [
+    {
+      "id": "nic-application",
+      "category": "Department for Registration of Persons",
+      "title": {
+        "sinhala": "ජාතික හැඳුනුම්පත් අයදුම්පත (NIC)",
+        "tamil": "தேசிய அடையாள அட்டை விண்ணப்பம் (NIC)",
+        "singlish": "Jathika Handunumpat (NIC) Application / Renewal"
+      },
+      "summary": {
+        "sinhala": "පළමු වරට ජාතික හැඳුනුම්පතක් ලබා ගැනීම හෝ අලුත් කිරීම සඳහා මූලික ලේඛන පිරික්සුම.",
+        "tamil": "முதல் முறை தேசிய அடையாள அட்டை பெற அல்லது புதுப்பிக்க தேவையான ஆவணங்கள்.",
+        "singlish": "First time NIC ganna ho renew karanna ona basic documents tika check karaganna. (First-time NIC / renewal doc checklist)"
+      },
+      "office": {
+        "sinhala": "ග්‍රාම නිලධාරී කාර්යාලය සහ ප්‍රාදේශීය ලේකම් කාර්යාලය",
+        "tamil": "கிராம அலுவலர் அலுவலகம் மற்றும் பிரதேச செயலகம்",
+        "singlish": "Grama Niladhari office & Divisional Secretariat (Pradeshiya Lekam Karyalaya)"
+      },
+      "checklist": [
+        {
+          "id": "nic-form",
+          "required": true,
+          "label": {
+            "sinhala": "සම්පූර්ණ කරන ලද DRP අයදුම්පත (ආකෘති පත්‍රය V/1/7/8)",
+            "tamil": "நிரப்பப்பட்ட DRP விண்ணப்பப் படிவம் (படிவம் V/1/7/8)",
+            "singlish": "Hariyata fill karapu DRP NIC application form eka (Form V/1/7/8)"
+          }
+        },
+        {
+          "id": "birth-cert",
+          "required": true,
+          "label": {
+            "sinhala": "උප්පැන්න සහතිකයේ මුල් පිටපත හෝ සහතික කළ පිටපත",
+            "tamil": "பிறப்புச் சான்றிதழின் மூலப் பிரதி அல்லது சான்றளிக்கப்பட்ட பிரதி",
+            "singlish": "Birth certificate eke original eka ho certified copy eka"
+          }
+        },
+        {
+          "id": "icao-photo",
+          "required": true,
+          "label": {
+            "sinhala": "ICAO ප්‍රමිතියට අනුකූල වර්ණ ඡායාරූප ස්ටුඩියෝ රිසිට්පත",
+            "tamil": "ICAO தரத்திற்கான புகைப்பட ஸ்டுடியோ ரசீது",
+            "singlish": "Approved studio ekakin gatta ICAO standard photo eke receipt eka"
+          }
+        },
+        {
+          "id": "gn-cert",
+          "required": true,
+          "label": {
+            "sinhala": "ග්‍රාම නිලධාරී සහතික කිරීම සහ අත්සන",
+            "tamil": "கிராம அலுவலரின் சான்றொப்பம் மற்றும் கையொப்பம்",
+            "singlish": "Grama Niladhari (GN) certification saha stamp/signature eka"
+          }
+        }
+      ],
+      "steps": {
+        "sinhala": [
+          "අනුමත ඡායාරූප ශාලාවකින් ICAO ප්‍රමිතියේ ඡායාරූප රිසිට්පත ලබා ගන්න.",
+          "DRP අයදුම්පත නිවැරදිව පුරවා අයදුම්කරුගේ අත්සන සහ දිනය යොදන්න.",
+          "මුල් උප්පැන්න සහතිකය සහ ලේඛන රැගෙන ග්‍රාම නිලධාරී හමුවී සහතික කරවා ගන්න.",
+          "ග්‍රාම නිලධාරී සහතික කළ අයදුම්පත ප්‍රාදේශීය ලේකම් කාර්යාලයේ NIC අංශයට භාර දෙන්න."
+        ],
+        "tamil": [
+          "அங்கீகரிக்கப்பட்ட ஸ்டுடியோவில் ICAO தரத்திலான புகைப்பட ரசீதைப் பெறவும்.",
+          "DRP விண்ணப்பப் படிவத்தைச் சரியாக நிரப்பி கையொப்பம் மற்றும் தேதியிடவும்.",
+          "பிறப்புச் சான்றிதழ் மற்றும் ஆவணங்களுடன் கிராம அலுவலரைச் சந்தித்து சான்றளிக்கவும்.",
+          "சான்றளிக்கப்பட்ட விண்ணப்பத்தை பிரதேச செயலக NIC பிரிவில் சமர்ப்பிக்கவும்."
+        ],
+        "singlish": [
+          "Approved studio ekakin ICAO standard photo receipt eka ganna.",
+          "DRP application form eka hariyata fill karala applicant signature saha date eka danna.",
+          "Original birth certificate saha documents tika aragena Grama Niladhari hamuwela certify karaganna.",
+          "Certify karapu form eka Divisional Secretariat eke NIC counter ekata submit karanna."
+        ]
+      },
+      "next_steps": {
+        "sinhala": "සියලු ලේඛන රැගෙන ඔබේ ප්‍රදේශයේ ග්‍රාම නිලධාරී හමුවී අයදුම්පත සහතික කරවා ගන්න.",
+        "tamil": "அனைத்து ஆவணங்களுடனும் உங்கள் பகுதி கிராம அலுவலரைச் சந்தித்து விண்ணப்பத்தை சான்றளிக்கவும்.",
+        "singlish": "Documents tika aragena oyage area eke Grama Niladhari hamuwela certify karaganna, ita passe Divisional Secretariat ekata denna."
+      },
+      "visit_prep": {
+        "typical_hours": {
+          "sinhala": "සාමාන්‍යයෙන් ප්‍රාදේශීය ලේකම් කාර්යාල සඳුදා සිට සිකුරාදා දක්වා පෙ.ව. 8:30 – ප.ව. 4:15 විවෘත වේ (මහජන කවුන්ටර වේලා සහ ග්‍රාම නිලධාරී දින ප්‍රදේශය අනුව වෙනස් වේ).",
+          "tamil": "பொதுவாக பிரதேச செயலகங்கள் திங்கள் முதல் வெள்ளி வரை காலை 8:30 – மாலை 4:15 வரை திறந்திருக்கும் (கவுண்டர் நேரங்கள் மற்றும் கிராம அலுவலர் நாட்கள் இடத்திற்கு ஏற்ப மாறுபடும்).",
+          "singlish": "Indicative hours: Divisional Secretariats normally open Mon–Fri 8:30 AM – 4:15 PM (token cutoffs & Grama Niladhari office days vary by division)."
+        },
+        "fee_note": {
+          "sinhala": "පළමු වරට, අලුත් කිරීමට, නැති වූ කාඩ්පතක් සඳහා හෝ එක්දින සේවාව අනුව රජයේ ගාස්තු හා මුද්දර ගාස්තු වෙනස් විය හැක. නිවැරදි මුදල කවුන්ටරයෙන් තහවුරු කර ගන්න.",
+          "tamil": "முதல் முறை, புதுப்பித்தல், தொலைந்த அட்டை அல்லது ஒரு நாள் சேவைக்கு ஏற்ப அரச கட்டணங்கள் மாறுபடலாம். சரியான கட்டணத்தை கவுண்டரில் உறுதிப்படுத்தவும்.",
+          "singlish": "Application type eka anuwa (first-time, renewal, lost card, ho one-day service) government/stamp fee ekak apply wenna puluwan. Exact amount eka counter eken confirm karaganna."
+        },
+        "what_to_expect": {
+          "sinhala": [
+            "සෑම ලේඛනයකම මුල් පිටපත (Original) සමඟ පැහැදිලි ඡායා පිටපත් 1-2ක් රැගෙන යන්න.",
+            "ICAO ඡායාරූප ස්ටුඩියෝ රිසිට්පත (QR/යොමු අංකය පැහැදිලිව තිබෙන) අමතක නොකර ගෙන යන්න.",
+            "උදේ කාලයේම කාර්යාලයට පැමිණීමෙන් අංක (Token) නිකුත් කිරීම අවසන් වීමට පෙර සේවාව ලබා ගත හැක.",
+            "අයදුම්පත භාර දුන් පසු ලැබෙන රිසිට්පත/යොමු අංකය සුරැකිව තබා ගන්න."
+          ],
+          "tamil": [
+            "அனைத்து ஆவணங்களின் மூலப் பிரதியுடன் 1-2 தெளிவான நகல்களையும் எடுத்துச் செல்லுங்கள்.",
+            "QR/குறிப்பு எண் தெளிவாக உள்ள ICAO புகைப்பட ஸ்டுடியோ ரசீதை மறக்காமல் கொண்டு செல்லுங்கள்.",
+            "டோக்கன் வழங்கும் நேரம் முடிவதற்கு முன் சேவையைப் பெற காலையிலேயே செல்லுங்கள்.",
+            "சமர்ப்பித்த பிறகு வழங்கப்படும் பற்றுச்சீட்டு/குறிப்பு எண்ணைப் பாதுகாப்பாக வைத்திருங்கள்."
+          ],
+          "singlish": [
+            "Original documents tika samaga clear photocopies 1-2k aragena yanna.",
+            "QR / reference number eka thiyena ICAO photo studio receipt eka aniwaaryayen aran yanna.",
+            "Token issue karana time iwara wenna kalin service eka ganna udema (morning) yana eka hodai.",
+            "Form eka submit karata passe dena receipt / reference number eka parissamin thiyaganna."
+          ]
+        },
+        "disclaimer": {
+          "sinhala": "සටහන: මෙහි දැක්වෙන වේලාවන් සහ ගාස්තු සාමාන්‍ය මගපෙන්වීමක් පමණි. නිල වේලාවන්, ගාස්තු සහ අවශ්‍යතා ඔබේ ප්‍රදේශයේ කාර්යාලයෙන් තහවුරු කර ගන්න.",
+          "tamil": "குறிப்பு: இங்குள்ள நேரங்களும் கட்டணங்களும் பொது வழிகாட்டல் மட்டுமே. உத்தியோகபூர்வ நேரங்கள் மற்றும் கட்டணங்களை உங்கள் பகுதி அலுவலகத்தில் உறுதிப்படுத்தவும்.",
+          "singlish": "Note: Hours & fees shown here are general guidance only—always confirm official counter timings, exact fees, and local officer requirements with the office."
+        }
+      },
+      "verification_hints": [
+        "Check if full name, date of birth, birth certificate details, and residential address sections appear filled.",
+        "Check for applicant signature and date on the application form.",
+        "If checking a certified form, verify whether Grama Niladhari signature/official stamp area is filled or still pending.",
+        "If the uploaded image is a birth certificate or studio photo receipt instead of the application form, note what is visible and remind the user of remaining required items."
+      ]
+    },
+    {
+      "id": "birth-certificate-copy",
+      "category": "Registrar General's Department",
+      "title": {
+        "sinhala": "උප්පැන්න සහතිකයේ සහතික කළ පිටපතක් ලබා ගැනීම",
+        "tamil": "பிறப்புச் சான்றிதழின் சான்றளிக்கப்பட்ட பிரதி பெறுதல்",
+        "singlish": "Birth Certificate Certified Copy Ganna"
+      },
+      "summary": {
+        "sinhala": "ප්‍රාදේශීය ලේකම් කාර්යාලයෙන් උප්පැන්න සහතික පිටපතක් ඉල්ලුම් කිරීම සඳහා මූලික පිරික්සුම.",
+        "tamil": "பிரதேச செயலகம் மூலம் பிறப்புச் சான்றிதழ் பிரதி பெற தேவையான விவரங்கள்.",
+        "singlish": "Divisional Secretariat eken Birth Certificate copy ekak ganna kalin check karanna ona dewal."
+      },
+      "office": {
+        "sinhala": "ප්‍රාදේශීය ලේකම් කාර්යාලය (අතිරේක දිස්ත්‍රික් රෙජිස්ට්‍රාර්)",
+        "tamil": "பிரதேச செயலகம் (மேலதிக மாவட்ட பதிவாளர்)",
+        "singlish": "Divisional Secretariat (Additional District Registrar counter)"
+      },
+      "checklist": [
+        {
+          "id": "bc-form",
+          "required": true,
+          "label": {
+            "sinhala": "උප්පැන්න සහතික පිටපත් ඉල්ලුම් පත්‍රය (B63 / අදාළ ආකෘතිය)",
+            "tamil": "பிறப்புச் சான்றிதழ் பிரதி கோரும் விண்ணப்பப் படிவம் (B63)",
+            "singlish": "Birth certificate copy request form eka fill karala thiyenna ona (Form B63)"
+          }
+        },
+        {
+          "id": "bc-details",
+          "required": true,
+          "label": {
+            "sinhala": "උපන් දිනය, ස්ථානය සහ ලියාපදිංචි අංකය (ඇත්නම්)",
+            "tamil": "பிறந்த தேதி, இடம் மற்றும் பதிவு இலக்கம் (இருந்தால்)",
+            "singlish": "Upan dinaya (DOB), place eka, saha parana certificate number eka (thiyenawa nam)"
+          }
+        },
+        {
+          "id": "applicant-nic",
+          "required": true,
+          "label": {
+            "sinhala": "අයදුම්කරුගේ ජාතික හැඳුනුම්පත (සත්‍යාපනය සඳහා)",
+            "tamil": "விண்ணப்பதாரரின் தேசிய அடையாள அட்டை",
+            "singlish": "Apply karana kenage NIC eka (original + copy)"
+          }
+        }
+      ],
+      "steps": {
+        "sinhala": [
+          "උපන් දිනය, උපන් ස්ථානය, දෙමව්පියන්ගේ නම් සහ ලියාපදිංචි විස්තර සූදානම් කර ගන්න.",
+          "B63 ඉල්ලුම් පත්‍රය සම්පූර්ණ කර අත්සන් කරන්න.",
+          "ඔබගේ NIC එක සහ අදාළ ගාස්තුව රැගෙන උපත ලියාපදිංචි කළ ප්‍රාදේශීය ලේකම් කාර්යාලයට යන්න."
+        ],
+        "tamil": [
+          "பிறந்த தேதி, இடம், பெற்றோர் பெயர்கள் மற்றும் பதிவு விவரங்களைத் தயார் செய்யவும்.",
+          "B63 விண்ணப்பப் படிவத்தை நிரப்பி கையொப்பமிடவும்.",
+          "உங்கள் NIC மற்றும் கட்டணத்துடன் பிறப்பு பதிவான பிரதேச செயலகத்திற்குச் செல்லவும்."
+        ],
+        "singlish": [
+          "Upan dinaya (DOB), birth place eka, parents names saha parana registration details ready karaganna.",
+          "B63 request form eka fill karala signature danna.",
+          "Oyage NIC eka saha fee eka aragena birth eka register wunu Divisional Secretariat ekata yanna."
+        ]
+      },
+      "next_steps": {
+        "sinhala": "පිරවූ අයදුම්පත සහ අදාළ ගාස්තුව උපත සිදු වූ ප්‍රදේශයේ ප්‍රාදේශීය ලේකම් කාර්යාලයට භාර දෙන්න.",
+        "tamil": "நிரப்பப்பட்ட படிவம் மற்றும் கட்டணத்தை பிறப்பு பதிவான பிரதேச செயலகத்தில் சமர்ப்பிக்கவும்.",
+        "singlish": "Fill karapu form eka saha fee eka birth eka register wunu area eke Divisional Secretariat counter ekata submit karanna."
+      },
+      "visit_prep": {
+        "typical_hours": {
+          "sinhala": "සාමාන්‍යයෙන් සඳුදා සිට සිකුරාදා දක්වා පෙ.ව. 8:30 – ප.ව. 4:15 (ලේඛන සෙවීමේ සහ කවුන්ටර ගෙවීම් වේලාවන් දහවල්ට පෙර අවසන් විය හැක).",
+          "tamil": "பொதுவாக திங்கள் முதல் வெள்ளி வரை காலை 8:30 – மாலை 4:15 (பதிவு தேடல் மற்றும் கட்டண கவுண்டர் நேரங்கள் மதியத்திற்கு முன் முடியலாம்).",
+          "singlish": "Indicative hours: Mon–Fri 8:30 AM – 4:15 PM (cashier / search counters often close earlier in the afternoon)."
+        },
+        "fee_note": {
+          "sinhala": "පිටපත් ගණන, ලියාපදිංචි වර්ෂය සෙවීමේ ගාස්තු හෝ මුද්දර ගාස්තු අදාළ විය හැක. ගෙවීම් කවුන්ටරයෙන් නිවැරදි ගාස්තුව තහවුරු කර ගන්න.",
+          "tamil": "பிரதிகளின் எண்ணிக்கை, பதிவுத் தேடல் கட்டணம் அல்லது முத்திரைக் கட்டணம் பொருந்தலாம். கவுண்டரில் சரியான கட்டணத்தை உறுதிப்படுத்தவும்.",
+          "singlish": "Copy ganana ho record search anuwa stamp/copy fee ekak apply wenawa. Exact fee eka cashier/counter eken confirm karaganna."
+        },
+        "what_to_expect": {
+          "sinhala": [
+            "අයදුම්කරුගේ මුල් NIC එක සහ එහි පැහැදිලි පිටපතක් ළඟ තබා ගන්න.",
+            "පැරණි සහතිකයේ පිටපතක් හෝ ලියාපදිංචි අංකය/දිනය ඇත්නම් එය රැගෙන යාමෙන් සෙවීම වේගවත් වේ.",
+            "වෙනත් අයෙකු වෙනුවෙන් ඉල්ලුම් කරන්නේ නම් ඔබේ සම්බන්ධතාවය හෝ අවසර ලිපිය ඉල්ලා සිටිය හැක.",
+            "මුදල් ගෙවීම් කවුන්ටර වේලා වසා දැමීමට පෙර උදේ කාලයේ යාම සුදුසුය."
+          ],
+          "tamil": [
+            "விண்ணப்பதாரரின் மூல NIC மற்றும் அதன் நகலைக் கையில் வைத்திருங்கள்.",
+            "பழைய சான்றிதழ் நகல் அல்லது பதிவு இலக்கம் இருந்தால் தேடல் விரைவாகும்.",
+            "வேறொருவருக்காக விண்ணப்பித்தால் உங்கள் உறவுமுறை அல்லது அனுமதி கடிதம் கேட்கப்படலாம்.",
+            "பணம் செலுத்தும் கவுண்டர் மூடும் முன் காலையிலேயே செல்வது நல்லது."
+          ],
+          "singlish": [
+            "Oyage original NIC eka saha copy ekak athe thiyaganna.",
+            "Parana certificate copy ekak ho registration number/date thiyenawa nam aran yanna — record search eka ikman wenawa.",
+            "Wena kenek wenuwen apply karanawa nam relationship proof ho authorization letter ekak illanna puluwan.",
+            "Payment counter close wenna kalin morning time eke yana eka hodai."
+          ]
+        },
+        "disclaimer": {
+          "sinhala": "සටහන: කාර්යාල වේලාවන්, ගාස්තු සහ සේවා ක්‍රියාවලි අදාළ ප්‍රාදේශීය ලේකම් කාර්යාලය අනුව වෙනස් විය හැක.",
+          "tamil": "குறிப்பு: அலுவலக நேரங்கள் மற்றும் கட்டணங்கள் பிரதேச செயலகத்திற்கு ஏற்ப மாறுபடலாம்; அலுவலகத்தில் உறுதிப்படுத்தவும்.",
+          "singlish": "Note: Counter timings, search fees, and processing times vary by Divisional Secretariat—please confirm directly with the office."
+        }
+      },
+      "verification_hints": [
+        "Check whether child/person name, date of birth, place of birth, and parents' names are filled.",
+        "Check whether the applicant's relationship, signature, and date are present.",
+        "Check if old birth certificate registration number or division details are readable if provided."
+      ]
+    },
+    {
+      "id": "gn-residence-certificate",
+      "category": "Divisional Secretariat / Grama Niladhari",
+      "title": {
+        "sinhala": "ග්‍රාම නිලධාරී පදිංචි හා චරිත සහතිකය",
+        "tamil": "கிராம அலுவலர் வதிவிட மற்றும் நன்னடத்தைச் சான்றிதழ்",
+        "singlish": "Grama Niladhari Residence / Character Certificate"
+      },
+      "summary": {
+        "sinhala": "රැකියා, පාසල් ඇතුළත් කිරීම් හෝ වෙනත් රාජ්‍ය කටයුතු සඳහා ග්‍රාම නිලධාරී සහතිකය ලබා ගැනීම.",
+        "tamil": "வேலை, பாடசாலை அல்லது அரச தேவைகளுக்காக கிராம அலுவலர் சான்றிதழ் பெறுதல்.",
+        "singlish": "Job ekakata, school ekakata, ho wena government wadakata Grama Niladhari certificate ekak ganna checklist eka."
+      },
+      "office": {
+        "sinhala": "ඔබේ වසමේ ග්‍රාම නිලධාරී කාර්යාලය (අවශ්‍ය නම් ප්‍රාදේශීය ලේකම්ගේ අනු අත්සන)",
+        "tamil": "உங்கள் பிரிவு கிராம அலுவலர் அலுவலகம் (தேவையானால் பிரதேச செயலாளர் மேலொப்பம்)",
+        "singlish": "Oyage Grama Niladhari division office eka (ona nam Divisional Secretary counter-signature)"
+      },
+      "checklist": [
+        {
+          "id": "gn-nic",
+          "required": true,
+          "label": {
+            "sinhala": "ජාතික හැඳුනුම්පත (NIC) හෝ වලංගු හැඳුනුම්පත",
+            "tamil": "தேசிய அடையாள அட்டை (NIC)",
+            "singlish": "Valid NIC eka"
+          }
+        },
+        {
+          "id": "gn-electoral",
+          "required": true,
+          "label": {
+            "sinhala": "ඡන්ද හිමි නාමලේඛන ලියාපදිංචි විස්තර හෝ පදිංචි තහවුරු ලේඛන",
+            "tamil": "வாக்காளர் இடாப்பு பதிவு அல்லது வதிவிட ஆதாரம்",
+            "singlish": "Electoral list registration details ho residence proof ekak (utility bill / deed)"
+          }
+        },
+        {
+          "id": "gn-purpose",
+          "required": false,
+          "label": {
+            "sinhala": "සහතිකය ඉල්ලා සිටින ආයතනයේ ලිපිය (අදාළ නම්)",
+            "tamil": "சான்றிதழ் கோரும் நிறுவனத்தின் கடிதம் (தேவையானால்)",
+            "singlish": "Certificate eka illana company/institution eken dunna request letter eka (thiyenawa nam)"
+          }
+        }
+      ],
+      "steps": {
+        "sinhala": [
+          "ඔබගේ NIC සහ පදිංචිය තහවුරු කරන ලේඛන (විදුලි/ජල බිල්පත් හෝ ඡන්ද ලැයිස්තු විස්තර) රැස් කරන්න.",
+          "අදාළ ආයතනයෙන් ඉල්ලීමේ ලිපියක් දී ඇත්නම් එයද රැගෙන යන්න.",
+          "ග්‍රාම නිලධාරී කාර්යාලීය දිනවලදී හමුවී සහතිකය ලබා ගන්න (අවශ්‍ය නම් ප්‍රාදේශීය ලේකම්ගේ අනු අත්සන ලබා ගන්න)."
+        ],
+        "tamil": [
+          "உங்கள் NIC மற்றும் வதிவிட ஆதார ஆவணங்களை (மின்சார/நீர் கட்டணப் பற்றுச்சீட்டு அல்லது வாக்காளர் விபரம்) தயார் செய்யவும்.",
+          "நிறுவனத்தின் கோரிக்கைக் கடிதம் இருந்தால் அதையும் எடுத்துச் செல்லவும்.",
+          "கிராம அலுவலர் அலுவலக நாட்களில் சென்று சான்றிதழைப் பெறவும் (தேவையானால் பிரதேச செயலாளர் மேலொப்பம் பெறவும்)."
+        ],
+        "singlish": [
+          "Oyage NIC eka saha residence proof documents (electricity/water bill ho electoral list details) ready karaganna.",
+          "Company/school eken request letter ekak deela thiyenawa nam ekath aragena yanna.",
+          "GN office open days waladi gihin certificate eka ganna (ona nam Divisional Secretary counter-signature ganna)."
+        ]
+      },
+      "next_steps": {
+        "sinhala": "ග්‍රාම නිලධාරී කාර්යාලීය දිනවලදී මුල් ලේඛන රැගෙන ගොස් අදාළ ආකෘතිය සම්පූර්ණ කරවා ගන්න.",
+        "tamil": "கிராம அலுவலர் அலுவலக நாட்களில் மூல ஆவணங்களுடன் சென்று சான்றிதழைப் பெற்றுக்கொள்ளவும்.",
+        "singlish": "GN office open days waladi original documents tika aragena gihin certificate eka ganna. Counter-signature ona nam Divisional Secretariat ekata yanna."
+      },
+      "visit_prep": {
+        "typical_hours": {
+          "sinhala": "බොහෝ ග්‍රාම නිලධාරී කාර්යාල සතියේ නිශ්චිත මහජන දිනවල (උදා: අඟහරුවාදා, බ්‍රහස්පතින්දා, සෙනසුරාදා) විවෘත වේ. ඔබේ වසමේ කාර්යාල දැන්වීම් පුවරුව හෝ ප්‍රාදේශීය ලේකම් කාර්යාලයෙන් දින තහවුරු කර ගන්න.",
+          "tamil": "பெரும்பாலான கிராம அலுவலர் அலுவலகங்கள் வாரத்தின் குறிப்பிட்ட பொது நாட்களில் (உ-ம்: செவ்வாய், வியாழன், சனி) திறந்திருக்கும். உங்கள் பிரிவின் நாட்களை உறுதிப்படுத்தவும்.",
+          "singlish": "Indicative hours: Grama Niladhari offices usually hold public office hours on designated days (often Tue/Thu/Sat mornings), not every weekday—check your GN division notice."
+        },
+        "fee_note": {
+          "sinhala": "සාමාන්‍යයෙන් ග්‍රාම නිලධාරී සහතිකය සඳහා ගාස්තුවක් අය නොවන අතර, ප්‍රාදේශීය ලේකම්ගේ අනු අත්සන හෝ විශේෂ ලේඛන සඳහා අදාළ රෙගුලාසි අනුව මුද්දර/ගාස්තු තිබිය හැක.",
+          "tamil": "பொதுவாக கிராம அலுவலர் சான்றிதழுக்கு கட்டணம் இல்லை; ஆனால் பிரதேச செயலாளர் மேலொப்பம் அல்லது சிறப்புத் தேவைகளுக்கு முத்திரைக் கட்டணம் இருக்கலாம்.",
+          "singlish": "Standard GN certificates usually have no fee, though Divisional Secretary counter-signature or specific forms may require a stamp or small fee depending on purpose."
+        },
+        "what_to_expect": {
+          "sinhala": [
+            "මුල් NIC එක, පදිංචි බිල්පතක් (විදුලි/ජල) සහ ඡන්ද හිමි නාමලේඛන අංකය ළඟ තබා ගන්න.",
+            "ඔබ කුලී නිවසක පදිංචි නම් නිවාස හිමියාගේ ලිපියක් හෝ ගිවිසුම් පිටපතක් ග්‍රාම නිලධාරී ඉල්ලා සිටිය හැක.",
+            "රැකියා හෝ විදේශ කටයුතු සඳහා ප්‍රාදේශීය ලේකම්ගේ අනු අත්සන අවශ්‍ය දැයි කල්තියා විමසන්න.",
+            "GN කාර්යාලයේ සෙනඟ අඩු උදෑසන වේලාවක යාම වඩා පහසුය."
+          ],
+          "tamil": [
+            "மூல NIC, வதிவிட பற்றுச்சீட்டு (மின்சார/நீர்) மற்றும் வாக்காளர் பதிவு விவரங்களைக் கொண்டு செல்லுங்கள்.",
+            "வாடகை வீட்டில் வசித்தால் வீட்டு உரிமையாளர் கடிதம் அல்லது ஒப்பந்த நகல் கேட்கப்படலாம்.",
+            "வேலை அல்லது வெளிநாட்டுத் தேவைகளுக்கு பிரதேச செயலாளர் மேலொப்பம் தேவையா என்பதை முன்கூட்டியே கேளுங்கள்.",
+            "கூட்டம் குறைவாக இருக்கும் காலை நேரத்தில் செல்வது சிறந்தது."
+          ],
+          "singlish": [
+            "Original NIC eka, residence utility bill ekak, saha electoral list details tika aran yanna.",
+            "Rent house ekaka innawa nam landlord letter ekak ho lease agreement copy ekak GN officer illanna puluwan.",
+            "Job/embassy wadakata Divisional Secretary counter-signature onada kiyala GN gen ahala denaganna.",
+            "Queue adu wenna morning opening hours waladi yanna."
+          ]
+        },
+        "disclaimer": {
+          "sinhala": "සටහන: ග්‍රාම නිලධාරී කාර්යාල දින සහ අවශ්‍ය ලේඛන වසම අනුව වෙනස් විය හැක. නිල තොරතුරු කාර්යාලයෙන් තහවුරු කර ගන්න.",
+          "tamil": "குறிப்பு: கிராம அலுவலர் அலுவலக நாட்கள் மற்றும் தேவைகள் பிரிவுக்கு ஏற்ப மாறுபடலாம். அலுவலகத்தில் உறுதிப்படுத்தவும்.",
+          "singlish": "Note: GN public days, counter-signature needs, and supporting document requests vary by division—always verify with your local office."
+        }
+      },
+      "verification_hints": [
+        "Check if the document is a residence/character form, utility bill, NIC, or request letter.",
+        "Look for legible applicant name, residential address, date, and purpose.",
+        "Check whether Grama Niladhari seal/signature or Divisional Secretary counter-signature is present or still required."
+      ]
+    }
+  ]
+}
