@@ -60,10 +60,10 @@ APP_ENV=development
 ```
 
 Start the FastAPI backend server:
-
+=======================================================================================
 ```powershell
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
-```
+.\venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+=======================================================================================
 
 Verify the backend is running by visiting:
 - Health check: http://127.0.0.1:8000/health
@@ -72,10 +72,10 @@ Verify the backend is running by visiting:
 ### 3. Run the Frontend (`frontend/`)
 
 Open a **second** PowerShell terminal and serve the static frontend folder:
-
+=========================================================================================
 ```powershell
 cd C:\Users\KMDPriyashan\.gemini\antigravity\scratch\sewasahaya-ai\frontend
 python -m http.server 5500
 ```
-
+========================================================================================
 Then open http://127.0.0.1:5500 in your browser.
