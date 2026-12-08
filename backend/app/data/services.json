@@ -349,5 +349,914 @@
         "Check whether Grama Niladhari seal/signature or Divisional Secretary counter-signature is present or still required."
       ]
     }
+  ],
+  "guided_forms": [
+    {
+      "id": "birth-certificate-app",
+      "category": "civil",
+      "category_label": {
+        "sinhala": "සිවිල් හා සහතික පත්‍ර",
+        "tamil": "சிவில் & சான்றிதழ்கள்",
+        "singlish": "Civil & Certificates"
+      },
+      "title": {
+        "sinhala": "උප්පැන්න සහතික අයදුම්පත (B63 / ලියාපදිංචි පිටපත)",
+        "tamil": "பிறப்புச் சான்றிதழ் விண்ணப்பம் (B63)",
+        "singlish": "Birth Certificate Application (Form B63)"
+      },
+      "description": {
+        "sinhala": "උප්පැන්න සහතික පිටපතක් හෝ ලියාපදිංචියක් සඳහා සම්පූර්ණ නම, උපන් දිනය සහ දෙමව්පියන්ගේ විස්තර නිවැරදිව පරීක්ෂා කරන්න.",
+        "tamil": "பிறப்புச் சான்றிதழ் பெற முழுப் பெயர், பிறந்த தேதி மற்றும் பெற்றோர் விவரங்களைச் சரிபார்க்கவும்.",
+        "singlish": "Birth certificate application eka fill karanna kalin full name, DOB, saha parents details hariyata check karaganna."
+      },
+      "office": {
+        "sinhala": "ප්‍රාදේශීය ලේකම් කාර්යාලය (අතිරේක දිස්ත්‍රික් රෙජිස්ට්‍රාර්)",
+        "tamil": "பிரதேச செயலகம் (மேலதிக மாவட்ட பதிவாளர்)",
+        "singlish": "Divisional Secretariat (Additional District Registrar)"
+      },
+      "keywords": [
+        "birth",
+        "certificate",
+        "b63",
+        "uppenna",
+        "uppanna",
+        "pirappu",
+        "උප්පැන්න",
+        "பிறப்பு"
+      ],
+      "fields": [
+        {
+          "id": "full_name",
+          "type": "text",
+          "required": true,
+          "rule": "full_name",
+          "label": {
+            "sinhala": "සම්පූර්ණ නම (මුලකුරු නොමැතිව)",
+            "tamil": "முழுப் பெயர் (முதலெழுத்துக்கள் இன்றி)",
+            "singlish": "Full Name (No Initials)"
+          },
+          "placeholder": {
+            "sinhala": "උදා: කසුන් මධුශංක පෙරේරා",
+            "tamil": "உ-ம்: கசுன் மதுசங்க பெரேரா",
+            "singlish": "e.g. Kasun Madushanka Perera"
+          },
+          "hint": {
+            "sinhala": "මුලකුරු (K.M. Perera) වෙනුවට සියලුම නම් සම්පූර්ණයෙන් ලියන්න.",
+            "tamil": "முதலெழுத்துகளுக்குப் பதிலாக அனைத்துப் பெயர்களையும் முழுமையாக எழுதவும்.",
+            "singlish": "Initials (K.M. Perera) nathuwa full expanded name eka liyanna."
+          }
+        },
+        {
+          "id": "name_with_initials",
+          "type": "text",
+          "required": true,
+          "rule": "initials_name",
+          "label": {
+            "sinhala": "මුලකුරු සමඟ නම",
+            "tamil": "முதலெழுத்துக்களுடன் பெயர்",
+            "singlish": "Name with Initials"
+          },
+          "placeholder": {
+            "sinhala": "උදා: K.M. පෙරේරා",
+            "tamil": "உ-ம்: K.M. பெரேரா",
+            "singlish": "e.g. K.M. Perera"
+          },
+          "hint": {
+            "sinhala": "පළමු නම්වල මුලකුරු සහ අවසන් වාසගම ලියන්න.",
+            "tamil": "முதலெழுத்துக்கள் மற்றும் குடும்பப் பெயரை எழுதவும்.",
+            "singlish": "Initials tika saha surname eka liyanna."
+          }
+        },
+        {
+          "id": "date_of_birth",
+          "type": "date",
+          "required": true,
+          "rule": "past_date",
+          "label": {
+            "sinhala": "උපන් දිනය",
+            "tamil": "பிறந்த தேதி",
+            "singlish": "Date of Birth"
+          },
+          "placeholder": {
+            "sinhala": "YYYY-MM-DD",
+            "tamil": "YYYY-MM-DD",
+            "singlish": "YYYY-MM-DD"
+          },
+          "hint": {
+            "sinhala": "රෝහල් ලේඛන හෝ පැරණි සහතිකය අනුව නිවැරදි දිනය තෝරන්න.",
+            "tamil": "பிறந்த தேதியைச் சரியாகத் தேர்ந்தெடுக்கவும்.",
+            "singlish": "Hospital records ho parana certificate eka anuwa hari DOB eka danna."
+          }
+        },
+        {
+          "id": "place_of_birth",
+          "type": "text",
+          "required": true,
+          "rule": "non_empty",
+          "label": {
+            "sinhala": "උපන් ස්ථානය (රෝහල / ප්‍රදේශය)",
+            "tamil": "பிறந்த இடம் (மருத்துவமனை / பகுதி)",
+            "singlish": "Place of Birth (Hospital / Division)"
+          },
+          "placeholder": {
+            "sinhala": "උදා: කාසල් වීදියේ රෝහල, කොළඹ 08",
+            "tamil": "உ-ம்: கொழும்பு 08",
+            "singlish": "e.g. Castle Street Hospital, Colombo 08"
+          },
+          "hint": {
+            "sinhala": "උපත සිදු වූ රෝහල හෝ නගරය සඳහන් කරන්න.",
+            "tamil": "பிறந்த மருத்துவமனை அல்லது நகரத்தைக் குறிப்பிடவும்.",
+            "singlish": "Birth eka wunu hospital eka ho town eka liyanna."
+          }
+        },
+        {
+          "id": "father_full_name",
+          "type": "text",
+          "required": true,
+          "rule": "full_name",
+          "label": {
+            "sinhala": "පියාගේ සම්පූර්ණ නම",
+            "tamil": "தந்தையின் முழுப் பெயர்",
+            "singlish": "Father's Full Name (No Initials)"
+          },
+          "placeholder": {
+            "sinhala": "උදා: සුනිල් බණ්ඩාර පෙරේරා",
+            "tamil": "உ-ம்: சுனில் பண்டார பெரேரா",
+            "singlish": "e.g. Sunil Bandara Perera"
+          },
+          "hint": {
+            "sinhala": "මුලකුරු නොමැතිව සම්පූර්ණ නම ලියන්න.",
+            "tamil": "முதலெழுத்துக்கள் இன்றி முழுப் பெயரை எழுதவும்.",
+            "singlish": "Initials nathuwa father ge full name eka liyanna."
+          }
+        },
+        {
+          "id": "applicant_nic",
+          "type": "text",
+          "required": true,
+          "rule": "sri_lanka_nic",
+          "label": {
+            "sinhala": "අයදුම්කරුගේ ජාතික හැඳුනුම්පත් අංකය (NIC)",
+            "tamil": "விண்ணப்பதாரரின் NIC இலக்கம்",
+            "singlish": "Applicant NIC Number"
+          },
+          "placeholder": {
+            "sinhala": "උදා: 199512345678 හෝ 951234567V",
+            "tamil": "உ-ம்: 199512345678 அல்லது 951234567V",
+            "singlish": "e.g. 199512345678 or 951234567V"
+          },
+          "hint": {
+            "sinhala": "අංක 9+V/X හෝ අංක 12ක නව NIC අංකය ඇතුළත් කරන්න.",
+            "tamil": "9 இலக்கங்கள்+V/X அல்லது 12 இலக்க NIC ஐ உள்ளிடவும்.",
+            "singlish": "Old 9 digits + V/X ho new 12-digit NIC format eka use karanna."
+          }
+        },
+        {
+          "id": "phone",
+          "type": "tel",
+          "required": true,
+          "rule": "sri_lanka_phone",
+          "label": {
+            "sinhala": "දුරකථන අංකය",
+            "tamil": "தொலைபேசி இலக்கம்",
+            "singlish": "Contact Phone Number"
+          },
+          "placeholder": {
+            "sinhala": "0771234567",
+            "tamil": "0771234567",
+            "singlish": "0771234567"
+          },
+          "hint": {
+            "sinhala": "අංක 10ක ශ්‍රී ලංකා දුරකථන අංකයක් ඇතුළත් කරන්න.",
+            "tamil": "10 இலக்க இலங்கை தொலைபேசி எண்ணை உள்ளிடவும்.",
+            "singlish": "07XXXXXXXX wage 10-digit Sri Lankan number ekak danna."
+          }
+        }
+      ]
+    },
+    {
+      "id": "marriage-certificate-app",
+      "category": "civil",
+      "category_label": {
+        "sinhala": "සිවිල් හා සහතික පත්‍ර",
+        "tamil": "சிவில் & சான்றிதழ்கள்",
+        "singlish": "Civil & Certificates"
+      },
+      "title": {
+        "sinhala": "විවාහ සහතික අයදුම්පත",
+        "tamil": "திருமணச் சான்றிதழ் விண்ணப்பம்",
+        "singlish": "Marriage Certificate Application"
+      },
+      "description": {
+        "sinhala": "විවාහ සහතික පිටපතක් හෝ ලියාපදිංචි විස්තර සඳහා දෙපාර්ශ්වයේ සම්පූර්ණ නම් සහ විවාහ දිනය පරීක්ෂා කරන්න.",
+        "tamil": "திருமணச் சான்றிதழ் விண்ணப்பத்திற்கு இரு தரப்பினரின் முழுப் பெயர்கள் மற்றும் திருமண தேதியைச் சரிபார்க்கவும்.",
+        "singlish": "Marriage certificate copy ekakata apply karanna kalin partners dennage full names saha marriage date check karanna."
+      },
+      "office": {
+        "sinhala": "ප්‍රාදේශීය ලේකම් කාර්යාලය / විවාහ රෙජිස්ට්‍රාර්",
+        "tamil": "பிரதேச செயலகம் / திருமண பதிவாளர்",
+        "singlish": "Divisional Secretariat / Marriage Registrar"
+      },
+      "keywords": [
+        "marriage",
+        "vivaha",
+        "kalyana",
+        "wedding",
+        "certificate",
+        "විවාහ",
+        "திருமண"
+      ],
+      "fields": [
+        {
+          "id": "party_a_full_name",
+          "type": "text",
+          "required": true,
+          "rule": "full_name",
+          "label": {
+            "sinhala": "පළමු පාර්ශ්වයේ සම්පූර්ණ නම (මුලකුරු නොමැතිව)",
+            "tamil": "முதலாம் நபரின் முழுப் பெயர்",
+            "singlish": "Partner 1 Full Name (No Initials)"
+          },
+          "placeholder": {
+            "sinhala": "උදා: නුවන් චමින්ද ජයසිංහ",
+            "tamil": "உ-ம்: நுவன் சமிந்த ஜெயசிங்க",
+            "singlish": "e.g. Nuwan Chaminda Jayasinghe"
+          },
+          "hint": {
+            "sinhala": "මුලකුරු නොමැතිව සම්පූර්ණ නම ලියන්න.",
+            "tamil": "முதலெழுத்துக்கள் இன்றி முழுப் பெயரை எழுதவும்.",
+            "singlish": "Initials nathuwa full name eka liyanna."
+          }
+        },
+        {
+          "id": "party_b_full_name",
+          "type": "text",
+          "required": true,
+          "rule": "full_name",
+          "label": {
+            "sinhala": "දෙවන පාර්ශ්වයේ සම්පූර්ණ නම (මුලකුරු නොමැතිව)",
+            "tamil": "இரண்டாம் நபரின் முழுப் பெயர்",
+            "singlish": "Partner 2 Full Name (No Initials)"
+          },
+          "placeholder": {
+            "sinhala": "උදා: දිලිනි සෙව්වන්දි රණසිංහ",
+            "tamil": "உ-ம்: திலினி செவ்வந்தி ரணசிங்க",
+            "singlish": "e.g. Dilini Sewwandi Ranasinghe"
+          },
+          "hint": {
+            "sinhala": "මුලකුරු නොමැතිව සම්පූර්ණ නම ලියන්න.",
+            "tamil": "முதலெழுத்துக்கள் இன்றி முழுப் பெயரை எழுதவும்.",
+            "singlish": "Initials nathuwa full name eka liyanna."
+          }
+        },
+        {
+          "id": "event_date",
+          "type": "date",
+          "required": true,
+          "rule": "event_date",
+          "label": {
+            "sinhala": "විවාහ වූ දිනය",
+            "tamil": "திருமண தேதி",
+            "singlish": "Date of Marriage"
+          },
+          "placeholder": {
+            "sinhala": "YYYY-MM-DD",
+            "tamil": "YYYY-MM-DD",
+            "singlish": "YYYY-MM-DD"
+          },
+          "hint": {
+            "sinhala": "විවාහය ලියාපදිංචි කළ දිනය තෝරන්න.",
+            "tamil": "திருமணம் பதிவான தேதியைத் தேர்ந்தெடுக்கவும்.",
+            "singlish": "Marriage eka register karapu date eka danna."
+          }
+        },
+        {
+          "id": "marriage_division",
+          "type": "text",
+          "required": true,
+          "rule": "non_empty",
+          "label": {
+            "sinhala": "ලියාපදිංචි කළ ප්‍රාදේශීය ලේකම් කොට්ඨාසය / දිස්ත්‍රික්කය",
+            "tamil": "பதிவு செய்த பிரதேச செயலகம் / மாவட்டம்",
+            "singlish": "Registrar Division / District"
+          },
+          "placeholder": {
+            "sinhala": "උදා: මහරගම, කොළඹ දිස්ත්‍රික්කය",
+            "tamil": "உ-ம்: மகரகம, கொழும்பு",
+            "singlish": "e.g. Maharagama, Colombo District"
+          },
+          "hint": {
+            "sinhala": "විවාහය ලියාපදිංචි කළ ප්‍රදේශය සඳහන් කරන්න.",
+            "tamil": "திருமணம் பதிவான பகுதியைக் குறிப்பிடவும்.",
+            "singlish": "Register wunu area/division eka danna."
+          }
+        },
+        {
+          "id": "applicant_nic",
+          "type": "text",
+          "required": true,
+          "rule": "sri_lanka_nic",
+          "label": {
+            "sinhala": "අයදුම්කරුගේ NIC අංකය",
+            "tamil": "விண்ணப்பதாரரின் NIC இலக்கம்",
+            "singlish": "Applicant NIC Number"
+          },
+          "placeholder": {
+            "sinhala": "199212345678",
+            "tamil": "199212345678",
+            "singlish": "199212345678 or 921234567V"
+          },
+          "hint": {
+            "sinhala": "වලංගු NIC අංකයක් ඇතුළත් කරන්න.",
+            "tamil": "சரியான NIC இலக்கத்தை உள்ளிடவும்.",
+            "singlish": "Valid 9-digit+V/X or 12-digit NIC danna."
+          }
+        },
+        {
+          "id": "address",
+          "type": "textarea",
+          "required": true,
+          "rule": "address",
+          "label": {
+            "sinhala": "පදිංචි ලිපිනය",
+            "tamil": "வதிவிட முகவரி",
+            "singlish": "Residential Address"
+          },
+          "placeholder": {
+            "sinhala": "අංක 45, ගාලු පාර, දෙහිවල",
+            "tamil": "இல. 45, காலி வீதி, தெஹிவளை",
+            "singlish": "No 45, Galle Road, Dehiwala"
+          },
+          "hint": {
+            "sinhala": "නිවසේ අංකය, පාර සහ නගරය ඇතුළත් සම්පූර්ණ ලිපිනය ලියන්න.",
+            "tamil": "வீட்டு இலக்கம், வீதி மற்றும் நகரத்துடன் முழு முகவரியை எழுதவும்.",
+            "singlish": "House number, road, saha town ekka full address eka liyanna."
+          }
+        }
+      ]
+    },
+    {
+      "id": "death-certificate-app",
+      "category": "civil",
+      "category_label": {
+        "sinhala": "සිවිල් හා සහතික පත්‍ර",
+        "tamil": "சிவில் & சான்றிதழ்கள்",
+        "singlish": "Civil & Certificates"
+      },
+      "title": {
+        "sinhala": "මරණ / අවමංගල්‍ය සහතික අයදුම්පත",
+        "tamil": "இறப்புச் சான்றிதழ் விண்ணப்பம்",
+        "singlish": "Funeral / Death Certificate Application"
+      },
+      "description": {
+        "sinhala": "මරණ සහතිකයක් ලියාපදිංචි කිරීම හෝ පිටපතක් ගැනීම සඳහා මියගිය අයගේ සහ අයදුම්කරුගේ විස්තර නිවැරදිව පුරවන්න.",
+        "tamil": "இறப்புச் சான்றிதழ் பதிவு அல்லது பிரதி பெற இறந்தவர் மற்றும் விண்ணப்பதாரர் விவரங்களைச் சரிபார்க்கவும்.",
+        "singlish": "Death certificate register karanna ho copy ekak ganna details tika hariyata fill karala check karaganna."
+      },
+      "office": {
+        "sinhala": "ග්‍රාම නිලධාරී / ප්‍රාදේශීය ලේකම් කාර්යාලය (මරණ රෙජිස්ට්‍රාර්)",
+        "tamil": "கிராம அலுவலர் / பிரதேச செயலகம் (இறப்புப் பதிவாளர்)",
+        "singlish": "Grama Niladhari / Divisional Secretariat (Death Registrar)"
+      },
+      "keywords": [
+        "death",
+        "funeral",
+        "marana",
+        "irappu",
+        "certificate",
+        "මරණ",
+        "අවමංගල්‍ය",
+        "இறப்பு"
+      ],
+      "fields": [
+        {
+          "id": "deceased_full_name",
+          "type": "text",
+          "required": true,
+          "rule": "full_name",
+          "label": {
+            "sinhala": "මියගිය අයගේ සම්පූර්ණ නම (මුලකුරු නොමැතිව)",
+            "tamil": "இறந்தவரின் முழுப் பெயர்",
+            "singlish": "Deceased Person's Full Name (No Initials)"
+          },
+          "placeholder": {
+            "sinhala": "උදා: ආරියදාස සිරිවර්ධන",
+            "tamil": "உ-ம்: ஆரியதாச சிறிவர்தன",
+            "singlish": "e.g. Ariyadasa Wijesinghe Siriwardena"
+          },
+          "hint": {
+            "sinhala": "NIC හෝ උප්පැන්න සහතිකයේ ඇති ආකාරයට සම්පූර්ණ නම ලියන්න.",
+            "tamil": "NIC அல்லது பிறப்புச் சான்றிதழில் உள்ளபடி முழுப் பெயரை எழுதவும்.",
+            "singlish": "Initials nathuwa NIC/Birth certificate eke thiyena widiyata full name liyanna."
+          }
+        },
+        {
+          "id": "event_date",
+          "type": "date",
+          "required": true,
+          "rule": "event_date",
+          "label": {
+            "sinhala": "මරණය සිදු වූ දිනය",
+            "tamil": "இறந்த தேதி",
+            "singlish": "Date of Death"
+          },
+          "placeholder": {
+            "sinhala": "YYYY-MM-DD",
+            "tamil": "YYYY-MM-DD",
+            "singlish": "YYYY-MM-DD"
+          },
+          "hint": {
+            "sinhala": "රෝහල් හෝ වෛද්‍ය වාර්තා අනුව නිවැරදි දිනය ඇතුළත් කරන්න.",
+            "tamil": "மருத்துவ அறிக்கையின்படி சரியான தேதியைத் தேர்ந்தெடுக்கவும்.",
+            "singlish": "Hospital/medical notice eka anuwa hari date eka danna."
+          }
+        },
+        {
+          "id": "place_of_death",
+          "type": "text",
+          "required": true,
+          "rule": "non_empty",
+          "label": {
+            "sinhala": "මරණය සිදු වූ ස්ථානය (රෝහල / නිවස)",
+            "tamil": "இறந்த இடம் (மருத்துவமனை / வீடு)",
+            "singlish": "Place of Death (Hospital / Address)"
+          },
+          "placeholder": {
+            "sinhala": "උදා: ජාතික රෝහල, කොළඹ",
+            "tamil": "உ-ம்: தேசிய மருத்துவமனை, கொழும்பு",
+            "singlish": "e.g. National Hospital, Colombo"
+          },
+          "hint": {
+            "sinhala": "රෝහලේ නම හෝ ස්ථානය පැහැදිලිව සඳහන් කරන්න.",
+            "tamil": "மருத்துவமனை அல்லது இடத்தின் பெயரைத் தெளிவாக எழுதவும்.",
+            "singlish": "Hospital name eka ho place eka clearly liyanna."
+          }
+        },
+        {
+          "id": "applicant_full_name",
+          "type": "text",
+          "required": true,
+          "rule": "full_name",
+          "label": {
+            "sinhala": "අයදුම්කරුගේ සම්පූර්ණ නම (මුලකුරු නොමැතිව)",
+            "tamil": "விண்ணப்பதாரரின் முழுப் பெயர்",
+            "singlish": "Applicant's Full Name (No Initials)"
+          },
+          "placeholder": {
+            "sinhala": "උදා: රුවන් ප්‍රසාද් සිරිවර්ධන",
+            "tamil": "உ-ம்: ருவன் பிரசாத் சிறிவர்தன",
+            "singlish": "e.g. Ruwan Prasad Siriwardena"
+          },
+          "hint": {
+            "sinhala": "අයදුම්කරුගේ සම්පූර්ණ නම ලියන්න.",
+            "tamil": "விண்ணப்பதாரரின் முழுப் பெயரை எழுதவும்.",
+            "singlish": "Applicant ge full name eka initials nathuwa liyanna."
+          }
+        },
+        {
+          "id": "relationship",
+          "type": "select",
+          "required": true,
+          "rule": "non_empty",
+          "label": {
+            "sinhala": "මියගිය අයට ඇති ඥාතිත්වය",
+            "tamil": "இறந்தவருடனான உறவுமுறை",
+            "singlish": "Relationship to Deceased"
+          },
+          "placeholder": {
+            "sinhala": "තෝරන්න",
+            "tamil": "தேர்ந்தெடுக்கவும்",
+            "singlish": "Select relationship"
+          },
+          "hint": {
+            "sinhala": "අයදුම්කරුගේ ඥාතිත්වය තෝරන්න.",
+            "tamil": "உங்கள் உறவுமுறையைத் தேர்ந்தெடுக்கவும்.",
+            "singlish": "Deceased kenata thiyena relationship eka select karanna."
+          },
+          "options": [
+            {
+              "value": "spouse",
+              "label": {
+                "sinhala": "කලත්‍රයා (ස්වාමිපුරුෂයා / බිරිඳ)",
+                "tamil": "வாழ்க்கைத் துணை",
+                "singlish": "Spouse (Husband / Wife)"
+              }
+            },
+            {
+              "value": "child",
+              "label": {
+                "sinhala": "දරුවා (පුතා / දුව)",
+                "tamil": "மகன் / மகள்",
+                "singlish": "Child (Son / Daughter)"
+              }
+            },
+            {
+              "value": "parent",
+              "label": {
+                "sinhala": "මව / පියා",
+                "tamil": "தாய் / தந்தை",
+                "singlish": "Parent"
+              }
+            },
+            {
+              "value": "sibling_or_relative",
+              "label": {
+                "sinhala": "සහෝදරයෙක් / වෙනත් ඥාතියෙක්",
+                "tamil": "சகோதரர் / பிற உறவினர்",
+                "singlish": "Sibling / Other Relative"
+              }
+            }
+          ]
+        },
+        {
+          "id": "applicant_nic",
+          "type": "text",
+          "required": true,
+          "rule": "sri_lanka_nic",
+          "label": {
+            "sinhala": "අයදුම්කරුගේ NIC අංකය",
+            "tamil": "விண்ணப்பதாரரின் NIC இலக்கம்",
+            "singlish": "Applicant NIC Number"
+          },
+          "placeholder": {
+            "sinhala": "198812345678",
+            "tamil": "198812345678",
+            "singlish": "198812345678 or 881234567V"
+          },
+          "hint": {
+            "sinhala": "වලංගු NIC අංකයක් ඇතුළත් කරන්න.",
+            "tamil": "சரியான NIC இலக்கத்தை உள்ளிடவும்.",
+            "singlish": "Valid NIC format eka enter karanna."
+          }
+        },
+        {
+          "id": "phone",
+          "type": "tel",
+          "required": true,
+          "rule": "sri_lanka_phone",
+          "label": {
+            "sinhala": "දුරකථන අංකය",
+            "tamil": "தொலைபேசி இலக்கம்",
+            "singlish": "Contact Phone Number"
+          },
+          "placeholder": {
+            "sinhala": "0712345678",
+            "tamil": "0712345678",
+            "singlish": "0712345678"
+          },
+          "hint": {
+            "sinhala": "අංක 10ක දුරකථන අංකයක් ලබා දෙන්න.",
+            "tamil": "10 இலக்க தொலைபேசி எண்ணை உள்ளிடவும்.",
+            "singlish": "07XXXXXXXX format eken phone number eka danna."
+          }
+        }
+      ]
+    },
+    {
+      "id": "nic-application-form",
+      "category": "identity",
+      "category_label": {
+        "sinhala": "හැඳුනුම්පත් හා බලපත්‍ර",
+        "tamil": "அடையாள அட்டை & உரிமங்கள்",
+        "singlish": "ID & Licensing"
+      },
+      "title": {
+        "sinhala": "ජාතික හැඳුනුම්පත් අයදුම්පත (NIC / DRP)",
+        "tamil": "தேசிய அடையாள அட்டை விண்ணப்பம் (NIC)",
+        "singlish": "National Identity Card (NIC) Application"
+      },
+      "description": {
+        "sinhala": "DRP V/1/7/8 ආකෘති පත්‍රය පිරවීමට පෙර සම්පූර්ණ නම, මුලකුරු සමඟ නම, උපන් දිනය සහ ලිපිනය නිවැරදි දැයි පරීක්ෂා කරන්න.",
+        "tamil": "DRP படிவம் நிரப்பும் முன் முழுப் பெயர், பிறந்த தேதி மற்றும் முகவரியைச் சரிபார்க்கவும்.",
+        "singlish": "DRP NIC form eka fill karanna kalin full name, initials name, DOB, saha address details hariyata check karanna."
+      },
+      "office": {
+        "sinhala": "ග්‍රාම නිලධාරී සහ ප්‍රාදේශීය ලේකම් කාර්යාලය (DRP)",
+        "tamil": "கிராம அலுவலர் & பிரதேச செயலகம் (DRP)",
+        "singlish": "Grama Niladhari & Divisional Secretariat (DRP)"
+      },
+      "keywords": [
+        "nic",
+        "identity",
+        "drp",
+        "handunumpat",
+        "id",
+        "ජාතික",
+        "හැඳුනුම්පත",
+        "அடையாள"
+      ],
+      "fields": [
+        {
+          "id": "full_name",
+          "type": "text",
+          "required": true,
+          "rule": "full_name",
+          "label": {
+            "sinhala": "සම්පූර්ණ නම (උප්පැන්න සහතිකය අනුව — මුලකුරු නොමැතිව)",
+            "tamil": "முழுப் பெயர் (பிறப்புச் சான்றிதழின்படி)",
+            "singlish": "Full Name as on Birth Certificate (No Initials)"
+          },
+          "placeholder": {
+            "sinhala": "උදා: කවිඳු සංජය බණ්ඩාර",
+            "tamil": "உ-ம்: கவிந்து சஞ்சய பண்டார",
+            "singlish": "e.g. Kavindu Sanjaya Bandara"
+          },
+          "hint": {
+            "sinhala": "මුලකුරු භාවිතා නොකර සම්පූර්ණ නම ලියන්න.",
+            "tamil": "முதலெழுத்துக்கள் இன்றி முழுப் பெயரை எழுதவும்.",
+            "singlish": "Initials nathuwa okkoma names sampoornayen liyanna."
+          }
+        },
+        {
+          "id": "name_with_initials",
+          "type": "text",
+          "required": true,
+          "rule": "initials_name",
+          "label": {
+            "sinhala": "හැඳුනුම්පතේ මුද්‍රණය විය යුතු මුලකුරු සමඟ නම",
+            "tamil": "அடையாள அட்டையில் அச்சிட வேண்டிய பெயர்",
+            "singlish": "Name with Initials (to print on NIC)"
+          },
+          "placeholder": {
+            "sinhala": "උදා: K.S. බණ්ඩාර",
+            "tamil": "உ-ம்: K.S. பண்டார",
+            "singlish": "e.g. K.S. Bandara"
+          },
+          "hint": {
+            "sinhala": "මුලකුරු සහ වාසගම ඇතුළත් කරන්න.",
+            "tamil": "முதலெழுத்துக்கள் மற்றும் குடும்பப் பெயரை உள்ளிடவும்.",
+            "singlish": "Initials saha surname eka denna."
+          }
+        },
+        {
+          "id": "date_of_birth",
+          "type": "date",
+          "required": true,
+          "rule": "past_date",
+          "label": {
+            "sinhala": "උපන් දිනය",
+            "tamil": "பிறந்த தேதி",
+            "singlish": "Date of Birth"
+          },
+          "placeholder": {
+            "sinhala": "YYYY-MM-DD",
+            "tamil": "YYYY-MM-DD",
+            "singlish": "YYYY-MM-DD"
+          },
+          "hint": {
+            "sinhala": "උප්පැන්න සහතිකය හා සමාන උපන් දිනය තෝරන්න.",
+            "tamil": "பிறப்புச் சான்றிதழின்படி பிறந்த தேதியைத் தேர்ந்தெடுக்கவும்.",
+            "singlish": "Birth certificate eke thiyena DOB eka hariyata danna."
+          }
+        },
+        {
+          "id": "birth_cert_number",
+          "type": "text",
+          "required": true,
+          "rule": "non_empty",
+          "label": {
+            "sinhala": "උප්පැන්න සහතික අංකය",
+            "tamil": "பிறப்புச் சான்றிதழ் இலக்கம்",
+            "singlish": "Birth Certificate Registration Number"
+          },
+          "placeholder": {
+            "sinhala": "උදා: 12458",
+            "tamil": "உ-ம்: 12458",
+            "singlish": "e.g. 12458"
+          },
+          "hint": {
+            "sinhala": "උප්පැන්න සහතිකයේ ඉහළ දකුණු/වම් කෙළවරේ ඇති ලියාපදිංචි අංකය.",
+            "tamil": "பிறப்புச் சான்றிதழில் உள்ள பதிவு இலக்கம்.",
+            "singlish": "Birth certificate eke uda thiyena registration number eka."
+          }
+        },
+        {
+          "id": "address",
+          "type": "textarea",
+          "required": true,
+          "rule": "address",
+          "label": {
+            "sinhala": "ස්ථිර පදිංචි ලිපිනය",
+            "tamil": "நிரந்தர வதிவிட முகவரி",
+            "singlish": "Permanent Residential Address"
+          },
+          "placeholder": {
+            "sinhala": "අංක 12/A, පන්සල පාර, කඩුවෙල",
+            "tamil": "இல. 12/A, கோவில் வீதி, கடுவெல",
+            "singlish": "No 12/A, Temple Road, Kaduwela"
+          },
+          "hint": {
+            "sinhala": "නිවසේ අංකය, පාර සහ නගරය සම්පූර්ණයෙන් ලියන්න.",
+            "tamil": "முழு முகவரியை எழுதவும்.",
+            "singlish": "Full residential address eka house no ekka liyanna."
+          }
+        },
+        {
+          "id": "gn_division",
+          "type": "text",
+          "required": true,
+          "rule": "non_empty",
+          "label": {
+            "sinhala": "ග්‍රාම නිලධාරී වසම (GN Division)",
+            "tamil": "கிராம அலுவலர் பிரிவு",
+            "singlish": "Grama Niladhari (GN) Division"
+          },
+          "placeholder": {
+            "sinhala": "උදා: 482B කඩුවෙල උතුර",
+            "tamil": "உ-ம்: 482B கடுவெல வடக்கு",
+            "singlish": "e.g. 482B Kaduwela North"
+          },
+          "hint": {
+            "sinhala": "ඔබේ වසමේ නම හෝ අංකය ඇතුළත් කරන්න.",
+            "tamil": "உங்கள் கிராம அலுவலர் பிரிவின் பெயர்/எண்ணை உள்ளிடவும்.",
+            "singlish": "Oyage GN division name eka ho number eka danna."
+          }
+        },
+        {
+          "id": "phone",
+          "type": "tel",
+          "required": true,
+          "rule": "sri_lanka_phone",
+          "label": {
+            "sinhala": "දුරකථන අංකය",
+            "tamil": "தொலைபேசி இலக்கம்",
+            "singlish": "Mobile Phone Number"
+          },
+          "placeholder": {
+            "sinhala": "0779876543",
+            "tamil": "0779876543",
+            "singlish": "0779876543"
+          },
+          "hint": {
+            "sinhala": "SMS දැනුම්දීම් ලබා ගැනීමට වලංගු අංකයක් දෙන්න.",
+            "tamil": "SMS தகவல்களுக்கு சரியான எண்ணை உள்ளிடவும்.",
+            "singlish": "SMS updates enna valid 10-digit mobile number ekak danna."
+          }
+        }
+      ]
+    },
+    {
+      "id": "general-appointment-app",
+      "category": "appointments",
+      "category_label": {
+        "sinhala": "හමුවීම් හා පොදු සේවා",
+        "tamil": "சந்திப்புகள் & பொது சேவைகள்",
+        "singlish": "Appointments & General"
+      },
+      "title": {
+        "sinhala": "රාජ්‍ය සේවා හමුවීම් / පොදු ඉල්ලුම් පත්‍රය",
+        "tamil": "அரச சேவை சந்திப்பு / பொது விண்ணப்பம்",
+        "singlish": "Government Service Appointment / General Application"
+      },
+      "description": {
+        "sinhala": "ප්‍රාදේශීය ලේකම් කාර්යාල හෝ ග්‍රාම නිලධාරී සේවා හමුවීමක් හෝ පොදු ඉල්ලීමක් සඳහා විස්තර පරීක්ෂා කරන්න.",
+        "tamil": "பிரதேச செயலகம் அல்லது கிராம அலுவலர் சந்திப்பு / பொது விண்ணப்பத்திற்கான விவரங்களைச் சரிபார்க்கவும்.",
+        "singlish": "Divisional Secretariat ho Grama Niladhari service appointment / general request ekakata details check karaganna."
+      },
+      "office": {
+        "sinhala": "ප්‍රාදේශීය ලේකම් කාර්යාලය / ග්‍රාම නිලධාරී කාර්යාලය",
+        "tamil": "பிரதேச செயலகம் / கிராம அலுவலர் அலுவலகம்",
+        "singlish": "Divisional Secretariat / Grama Niladhari Office"
+      },
+      "keywords": [
+        "appointment",
+        "general",
+        "grama",
+        "divisional",
+        "letter",
+        "request",
+        "හමුවීම",
+        "සේවා",
+        "சந்திப்பு"
+      ],
+      "fields": [
+        {
+          "id": "full_name",
+          "type": "text",
+          "required": true,
+          "rule": "full_name",
+          "label": {
+            "sinhala": "අයදුම්කරුගේ සම්පූර්ණ නම (මුලකුරු නොමැතිව)",
+            "tamil": "விண்ணப்பதாரரின் முழுப் பெயர்",
+            "singlish": "Applicant Full Name (No Initials)"
+          },
+          "placeholder": {
+            "sinhala": "උදා: සමන්ත කුමාර විජේරත්න",
+            "tamil": "உ-ம்: சமந்த குமார விஜேரத்ன",
+            "singlish": "e.g. Samantha Kumara Wijerathna"
+          },
+          "hint": {
+            "sinhala": "මුලකුරු නොමැතිව සම්පූර්ණ නම ඇතුළත් කරන්න.",
+            "tamil": "முதலெழுத்துக்கள் இன்றி முழுப் பெயரை உள்ளிடவும்.",
+            "singlish": "Initials nathuwa full name eka liyanna."
+          }
+        },
+        {
+          "id": "applicant_nic",
+          "type": "text",
+          "required": true,
+          "rule": "sri_lanka_nic",
+          "label": {
+            "sinhala": "ජාතික හැඳුනුම්පත් අංකය (NIC)",
+            "tamil": "தேசிய அடையாள அட்டை இலக்கம் (NIC)",
+            "singlish": "NIC Number"
+          },
+          "placeholder": {
+            "sinhala": "199012345678",
+            "tamil": "199012345678",
+            "singlish": "199012345678 or 901234567V"
+          },
+          "hint": {
+            "sinhala": "වලංගු NIC අංකය ඇතුළත් කරන්න.",
+            "tamil": "சரியான NIC இலக்கத்தை உள்ளிடவும்.",
+            "singlish": "Valid NIC number eka danna."
+          }
+        },
+        {
+          "id": "service_purpose",
+          "type": "text",
+          "required": true,
+          "rule": "non_empty",
+          "label": {
+            "sinhala": "අවශ්‍ය රාජ්‍ය සේවාව / කාරණය",
+            "tamil": "தேவையான அரச சேவை / காரணம்",
+            "singlish": "Requested Service / Purpose"
+          },
+          "placeholder": {
+            "sinhala": "උදා: පදිංචි සහතිකය අනු අත්සන සඳහා",
+            "tamil": "உ-ம்: வதிவிட சான்றிதழ் மேலொப்பம்",
+            "singlish": "e.g. Residence certificate counter-signature"
+          },
+          "hint": {
+            "sinhala": "ඔබ කාර්යාලයට යන කාරණය කෙටියෙන් පැහැදිලිව ලියන්න.",
+            "tamil": "சேவைக்கான காரணத்தைத் தெளிவாக எழுதவும்.",
+            "singlish": "Office ekata yana reason eka ketiyen liyanna."
+          }
+        },
+        {
+          "id": "preferred_date",
+          "type": "date",
+          "required": true,
+          "rule": "future_or_today_date",
+          "label": {
+            "sinhala": "බලාපොරොත්තු වන දිනය",
+            "tamil": "விரும்பிய தேதி",
+            "singlish": "Preferred Visit Date"
+          },
+          "placeholder": {
+            "sinhala": "YYYY-MM-DD",
+            "tamil": "YYYY-MM-DD",
+            "singlish": "YYYY-MM-DD"
+          },
+          "hint": {
+            "sinhala": "අද හෝ ඉදිරි රාජකාරි දිනයක් තෝරන්න.",
+            "tamil": "இன்று அல்லது எதிர்கால பணி நாளைத் தேர்ந்தெடுக்கவும்.",
+            "singlish": "Ada ho issarahata thiyena working day ekak select karanna."
+          }
+        },
+        {
+          "id": "address",
+          "type": "textarea",
+          "required": true,
+          "rule": "address",
+          "label": {
+            "sinhala": "ලිපිනය",
+            "tamil": "முகவரி",
+            "singlish": "Address"
+          },
+          "placeholder": {
+            "sinhala": "අංක 22, විහාර මාවත, මහනුවර",
+            "tamil": "இல. 22, விகாரை வீதி, கண்டி",
+            "singlish": "No 22, Vihara Mawatha, Kandy"
+          },
+          "hint": {
+            "sinhala": "සම්පූර්ණ ලිපිනය සඳහන් කරන්න.",
+            "tamil": "முழு முகவரியை உள்ளிடவும்.",
+            "singlish": "Full address eka liyanna."
+          }
+        },
+        {
+          "id": "phone",
+          "type": "tel",
+          "required": true,
+          "rule": "sri_lanka_phone",
+          "label": {
+            "sinhala": "දුරකථන අංකය",
+            "tamil": "தொலைபேசி இலக்கம்",
+            "singlish": "Contact Phone Number"
+          },
+          "placeholder": {
+            "sinhala": "0761234567",
+            "tamil": "0761234567",
+            "singlish": "0761234567"
+          },
+          "hint": {
+            "sinhala": "අංක 10ක දුරකථන අංකය ඇතුළත් කරන්න.",
+            "tamil": "10 இலக்க தொலைபேசி எண்ணை உள்ளிடவும்.",
+            "singlish": "Valid 10-digit Sri Lankan phone number eka danna."
+          }
+        }
+      ]
+    }
   ]
 }
