@@ -33,6 +33,9 @@
           <a href="#prep" class="nav-link" data-route="prep" id="nav-prep">
             Visit &amp; Counter Prep
           </a>
+          <a href="#guided-form" class="nav-link" data-route="guided-form" id="nav-guided-form">
+            Guided Forms
+          </a>
         </nav>
 
         <div class="top-bar-actions no-print">
@@ -126,6 +129,19 @@
                 fee notes, and counter tips.
               </p>
               <span class="card-arrow" id="ui-card3-cta">Open Visit &amp; Counter Prep &rarr;</span>
+            </a>
+
+            <a href="#guided-form" class="feature-link-card">
+              <div class="feature-card-top">
+                <span class="feature-badge" id="ui-card4-badge">Page 4</span>
+                <span class="feature-icon" aria-hidden="true">&#9998;</span>
+              </div>
+              <h3 id="ui-feat4-title">Guided Forms &amp; Field Checker</h3>
+              <p id="ui-feat4-desc">
+                Practice filling Birth, Marriage, Death, NIC, or Appointment forms digitally with
+                instant mistake checks before writing on paper.
+              </p>
+              <span class="card-arrow" id="ui-card4-cta">Open Guided Forms &rarr;</span>
             </a>
           </div>
         </section>
@@ -561,8 +577,126 @@
 
           <div class="page-footer-nav no-print">
             <a href="#verify" class="btn-secondary" id="ui-back-verify">&larr; Back to Form Check</a>
-            <a href="#home" class="btn-secondary" id="ui-back-home-3">Home</a>
+            <a href="#guided-form" class="btn-primary btn-next-link" id="ui-next-guided">
+              Next: Guided Forms &rarr;
+            </a>
           </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 4: GUIDED FORMS (#guided-form) ==================== -->
+      <section
+        id="page-guided-form"
+        class="app-page"
+        data-page="guided-form"
+        aria-labelledby="ui-gf-title"
+        hidden
+      >
+        <!-- Compact Hero Header -->
+        <div class="gf-hero no-print">
+          <span class="step-badge" id="ui-gf-badge">Page 4</span>
+          <h1 class="page-h1" id="ui-gf-title">Guided Application Forms</h1>
+          <p class="gf-hero-lead" id="ui-gf-lead">
+            Pick a Sri Lankan government application below, type your details with real-time error
+            checks (like catching initials where Full Name is required), and print a clean reference
+            sheet before filling the official paper form. The live field assistant gives gentle
+            format suggestions as you type.
+          </p>
+        </div>
+
+        <!-- Search + Category Filter + Directory -->
+        <div class="step-card no-print">
+          <div class="field-group">
+            <label for="gf-search" id="ui-gf-search-label">
+              Search application form (Sinhala, Tamil, Singlish, or English)
+            </label>
+            <input
+              id="gf-search"
+              type="search"
+              placeholder="e.g. Birth Certificate, Marriage, Death, NIC, Appointment..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div
+            class="category-pills"
+            id="gf-category-pills"
+            role="group"
+            aria-label="Filter application forms by category"
+          >
+            <button type="button" class="cat-pill active" data-gf-cat="all">All</button>
+          </div>
+
+          <div id="gf-directory-grid" class="gf-directory-grid"></div>
+          <p id="gf-directory-empty" class="soft-placeholder" hidden>
+            No matching application forms found. Try another keyword or select All.
+          </p>
+        </div>
+
+        <!-- Interactive Form Filler -->
+        <div id="gf-editor-panel" class="step-card no-print" hidden>
+          <div class="section-head">
+            <div>
+              <span class="category-tag" id="gf-active-category"></span>
+              <h2 id="gf-active-title"></h2>
+              <p class="service-summary" id="gf-active-desc"></p>
+              <p class="office-line">
+                <strong id="ui-gf-office-label">Relevant Office:</strong>
+                <span id="gf-active-office"></span>
+              </p>
+            </div>
+          </div>
+
+          <div class="privacy-callout" role="note">
+            <span aria-hidden="true">&#128274;</span>
+            <p id="ui-gf-privacy">
+              <strong>Private Draft Only:</strong> Values typed here stay in your browser memory for
+              checking and printing — they are never saved on disk or a server database.
+            </p>
+          </div>
+
+          <form id="gf-dynamic-form" class="gf-form" novalidate>
+            <div id="gf-fields-container" class="gf-fields-container"></div>
+
+            <div class="gf-form-actions">
+              <button type="submit" id="gf-check-btn" class="btn-primary btn-gf-check">
+                <span id="ui-gf-check-btn">Check Form</span>
+              </button>
+              <button type="button" id="gf-clear-btn" class="btn-secondary">
+                <span id="ui-gf-clear-btn">Clear Form</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Filled Application Reference Sheet (Printable & Copyable) -->
+        <div id="gf-summary-panel" class="step-card gf-summary-panel" hidden>
+          <div class="readiness-header">
+            <div>
+              <span class="readiness-mode-pill" id="gf-summary-badge">Reference Draft</span>
+              <h2 id="ui-gf-summary-heading">Filled Application Reference Sheet</h2>
+              <p id="gf-summary-subtitle" class="readiness-subtitle"></p>
+            </div>
+            <div class="readiness-actions no-print">
+              <button type="button" id="gf-copy-btn" class="btn-secondary">
+                <span aria-hidden="true">&#128203;</span>
+                <span id="gf-copy-label">Copy Filled Details</span>
+              </button>
+              <button type="button" id="gf-print-btn" class="btn-secondary">
+                <span aria-hidden="true">&#128424;</span>
+                <span id="gf-print-label">Print Sheet</span>
+              </button>
+            </div>
+          </div>
+
+          <p id="gf-copy-feedback" class="copy-feedback" role="status" aria-live="polite" hidden></p>
+          <div id="gf-summary-rows" class="gf-summary-rows"></div>
+          <p id="gf-summary-disclaimer" class="readiness-footer-note"></p>
+        </div>
+
+        <div class="page-footer-nav no-print">
+          <a href="#prep" class="btn-secondary" id="ui-back-prep">&larr; Visit &amp; Counter Prep</a>
+          <a href="#home" class="btn-secondary" id="ui-back-home-4">Home</a>
         </div>
       </section>
     </main>
@@ -574,6 +708,7 @@
           <a href="#checklist" id="foot-checklist">Smart Checklist</a>
           <a href="#verify" id="foot-verify">Form Check</a>
           <a href="#prep" id="foot-prep">Visit &amp; Counter Prep</a>
+          <a href="#guided-form" id="foot-guided-form">Guided Forms</a>
         </nav>
         <p class="footer-disclaimer" id="ui-footer">
           SewaSahaya AI is an unofficial preparation assistant only — final approval rests with the
