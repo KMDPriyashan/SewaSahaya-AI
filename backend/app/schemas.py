@@ -117,3 +117,113 @@ class VerifyFormResponse(GeminiVerificationOutput):
     service_id: str
     language: LanguageCode
     counter_readiness_summary: CounterReadinessSummary
+
+
+class GuidedFormFieldOption(BaseModel):
+    """Option for a select-type guided form field."""
+
+    value: str
+    label: dict[str, str]
+
+
+class GuidedFormField(BaseModel):
+    """Structured field definition inside a guided Sri Lankan application form."""
+
+    id: str
+    type: Literal["text", "date", "tel", "textarea", "select"] = "text"
+    required: bool = True
+    rule: str = "non_empty"
+    label: dict[str, str]
+    placeholder: dict[str, str] = Field(default_factory=dict)
+    hint: dict[str, str] = Field(default_factory=dict)
+    options: list[GuidedFormFieldOption] = Field(default_factory=list)
+
+
+class GuidedFormDefinition(BaseModel):
+    """Application form directory entry for Guided Forms."""
+
+    id: str
+    category: str
+    category_label: dict[str, str]
+    title: dict[str, str]
+    description: dict[str, str]
+    office: dict[str, str]
+    keywords: list[str] = Field(default_factory=list)
+    fields: list[GuidedFormField]
+
+
+class GuidedFormsListResponse(BaseModel):
+    """Response payload for GET /api/guided-forms."""
+
+    guided_forms: list[GuidedFormDefinition]
+
+
+class ValidateFieldRequest(BaseModel):
+    """Request payload for POST /api/validate-field (ephemeral, never logged)."""
+
+    form_id: str
+    field_id: str
+    value: str = ""
+    language: LanguageCode = "singlish"
+    context_fields: dict[str, str] = Field(default_factory=dict)
+
+
+class ValidateFieldResponse(BaseModel):
+    """Field-level validation feedback returned by POST /api/validate-field."""
+
+    form_id: str
+    field_id: str
+    valid: bool
+    status: Literal["valid", "warning", "error"]
+    message: str
+    suggestion: str = ""
+    source: Literal["rules", "gemini"] = "rules"
+
+
+class FieldAssistRequest(BaseModel):
+    """Request payload for POST /api/field-assist (ephemeral, never logged)."""
+
+    service_title: str = ""
+    field_id: str
+    field_label: str = ""
+    field_rule: str = "non_empty"
+    expected_format: str = ""
+    current_value: str = ""
+    language: LanguageCode = "singlish"
+
+
+class GeminiFieldAssistOutput(BaseModel):
+    """Structured schema enforced on Gemini 2.5 Flash field assistance."""
+
+    is_valid_fit: bool = Field(
+        description=(
+            "True if current_value fits the field's purpose and expected format "
+            "reasonably well; False if mismatched, incomplete, uses initials when "
+            "full name is required, or has formatting errors."
+        )
+    )
+    issue_reason: str = Field(
+        description=(
+            "Concise explanation in the requested language of why the input fits "
+            "or why it needs adjustment."
+        )
+    )
+    suggested_correction_hint: str = Field(
+        description=(
+            "Clear guidance on what the right answer/format should look like "
+            "without fabricating personal data."
+        )
+    )
+    sample_pattern: str = Field(
+        description=(
+            "A short safe non-PII example pattern showing the expected style "
+            "(e.g., 'Nimal Bandara Rathnayake' or '1998-08-25')."
+        )
+    )
+
+
+class FieldAssistResponse(GeminiFieldAssistOutput):
+    """Response payload for POST /api/field-assist."""
+
+    field_id: str
+    source: Literal["heuristic", "gemini"] = "heuristic"

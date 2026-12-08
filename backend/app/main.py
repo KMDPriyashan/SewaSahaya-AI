@@ -8,12 +8,19 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.field_assistant import assist_guided_field
 from app.gemini_verifier import get_gemini_api_key, verify_document_with_gemini
+from app.guided_forms_validator import get_all_guided_forms, validate_guided_field
 from app.readiness_summary import build_counter_readiness_summary
 from app.schemas import (
+    FieldAssistRequest,
+    FieldAssistResponse,
     GovernmentService,
+    GuidedFormsListResponse,
     LanguageCode,
     ServicesListResponse,
+    ValidateFieldRequest,
+    ValidateFieldResponse,
     VerifyFormResponse,
 )
 from app.services_catalog import get_all_services, get_service_by_id
@@ -86,6 +93,24 @@ def list_services() -> dict[str, Any]:
 def get_service(service_id: str) -> dict[str, Any]:
     """Return details, required documents, and steps for a single service."""
     return get_service_by_id(service_id)
+
+
+@app.get("/api/guided-forms", response_model=GuidedFormsListResponse)
+def list_guided_forms() -> dict[str, Any]:
+    """Return Sri Lankan application form schemas for the Guided Forms helper."""
+    return {"guided_forms": get_all_guided_forms()}
+
+
+@app.post("/api/validate-field", response_model=ValidateFieldResponse)
+def validate_field_endpoint(payload: ValidateFieldRequest) -> ValidateFieldResponse:
+    """Validate a single guided-form field transiently in memory without logging PII."""
+    return validate_guided_field(payload)
+
+
+@app.post("/api/field-assist", response_model=FieldAssistResponse)
+async def field_assist_endpoint(payload: FieldAssistRequest) -> FieldAssistResponse:
+    """Real-time AI/heuristic field fit checker and safe example format suggester."""
+    return await assist_guided_field(payload)
 
 
 @app.post("/api/verify-form", response_model=VerifyFormResponse)
