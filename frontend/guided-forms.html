@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guided Forms | SewaSahaya AI</title><link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="guided">
+  <a class="skip-link" href="#main-content">Skip to main content</a><div id="portal-header"></div>
+  <main id="main-content" class="portal-container page-shell">
+    <header class="page-heading"><div><span class="eyebrow">Practice & field checker</span><h1>Guided Application Forms</h1><p>Search an official form type, fill a private draft, and receive live format guidance.</p></div></header>
+    <div class="guided-topbar"><label for="gf-search">Search application forms</label><div class="search-row"><input id="gf-search" type="search" placeholder="Birth, Marriage, Death, NIC, Appointment..."><button id="gf-clear-btn" class="btn secondary" type="button">Clear form</button></div><div id="gf-category-pills" class="category-pills"></div></div>
+    <div id="gf-directory-grid" class="gf-directory-grid"></div><p id="gf-directory-empty" class="notice" hidden>No matching forms found.</p>
+    <div id="gf-editor-panel" class="workspace-grid guided-grid" hidden>
+      <section class="panel"><div class="panel-head"><div><span id="gf-active-category" class="tag"></span><h2 id="gf-active-title"></h2><p id="gf-active-desc"></p></div></div><p id="gf-active-office" class="office-note"></p>
+        <form id="gf-dynamic-form" novalidate><div id="gf-fields-container" class="gf-fields-container"></div><button class="btn primary full" type="submit">Check Form</button></form>
+      </section>
+      <aside class="guided-right"><section class="panel sticky-assistant"><div class="panel-head"><div><span class="section-kicker">Real-time assistant</span><h2>Field Guidance</h2></div></div><div id="gf-assist-active" class="empty-state">Select or type in a field to see format guidance.</div></section><section id="gf-summary-panel" class="panel summary-preview"><div class="panel-head"><div><span class="section-kicker">Live preview</span><h2>Filled Reference</h2></div></div><div id="gf-summary-rows" class="summary-preview-rows"></div><div class="summary-actions"><button id="gf-copy-btn" class="btn secondary" type="button">Copy Details</button><button id="gf-print-btn" class="btn primary" type="button">Print Sheet</button></div></section></aside>
+    </div>
+  </main>
+  <div id="portal-footer"></div><script src="app.js"></script>
+</body>
+</html>

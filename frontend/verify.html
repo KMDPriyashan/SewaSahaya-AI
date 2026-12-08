@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Form Verification | SewaSahaya AI</title><link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="verify">
+  <a class="skip-link" href="#main-content">Skip to main content</a><div id="portal-header"></div>
+  <main id="main-content" class="portal-container page-shell">
+    <header class="page-heading"><div><span class="eyebrow">AI document pre-check</span><h1>Verify a Form or Document</h1><p>Upload a clear image for a private, transient preparation check.</p></div></header>
+    <div class="workspace-grid verify-grid">
+      <section class="panel"><div class="panel-head"><div><span class="section-kicker">1. Choose & upload</span><h2>Form photo</h2></div></div>
+        <div class="field-block"><label for="verify-service-select">Selected service</label><select id="verify-service-select"></select></div>
+        <form id="verify-form"><div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Upload form image"><span class="upload-icon" aria-hidden="true">↑</span><strong>Drop a photo here or click to browse</strong><small>JPG, PNG or WEBP · Maximum 5 MB</small></div>
+          <input id="document-input" type="file" accept="image/jpeg,image/png,image/webp" hidden><p id="file-error" class="notice error" hidden></p>
+          <div id="image-preview-wrap" class="preview-wrap" hidden><img id="image-preview" alt="Selected form preview"><div class="preview-meta"><span id="file-meta"></span><button id="clear-file-btn" class="btn small secondary" type="button">Remove</button></div></div>
+          <button id="verify-btn" class="btn primary full verify-submit" type="submit"><span id="verify-btn-text">Run AI Pre-Check</span></button>
+        </form>
+        <div id="loading-panel" class="loading-panel" hidden><span class="spinner"></span><strong>Analyzing your form</strong><p>Checking clarity and required details in memory.</p></div><div id="verify-error-box" class="notice error" hidden><p id="verify-error-text"></p></div>
+      </section>
+      <aside class="panel sticky-panel result-panel"><div class="panel-head"><div><span class="section-kicker">2. Review guidance</span><h2>Verification Result</h2></div><button id="listen-result-btn" class="icon-button labeled" type="button" aria-label="Listen">◉</button></div>
+        <p id="result-placeholder" class="empty-state">Upload a photo and run the pre-check to see structured guidance here.</p>
+        <div id="result-container" hidden><div id="status-banner" class="status-banner"><strong id="result-status-badge"></strong><p id="result-confidence-note"></p></div><div class="result-cards">
+          <article class="result-card"><h3>Verified items</h3><ul id="verified-items-list"></ul></article><article class="result-card"><h3>Needs attention</h3><ul id="issues-items-list"></ul></article>
+          <article class="result-card"><h3>Supporting documents</h3><ul id="supporting-docs-list"></ul></article><article class="result-card"><h3>Next steps</h3><p id="next-steps-summary-text"></p></article>
+        </div><p id="result-disclaimer-text" class="disclaimer"></p></div><a class="btn primary full" href="prep.html">Proceed to Counter Prep</a>
+      </aside>
+    </div>
+  </main>
+  <div id="portal-footer"></div><script src="app.js"></script>
+</body>
+</html>

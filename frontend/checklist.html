@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Checklist | SewaSahaya AI</title><link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="checklist">
+  <a class="skip-link" href="#main-content">Skip to main content</a><div id="portal-header"></div>
+  <main id="main-content" class="portal-container page-shell">
+    <header class="page-heading"><div><span class="eyebrow">Smart service finder</span><h1>Document Checklist</h1><p>Search for a service and prepare the right documents before you visit.</p></div></header>
+    <div id="clarify-banner" class="clarify-banner" hidden><div><strong id="clarify-title">Suggested service</strong><p id="clarify-message"></p></div><div class="inline-actions"><button id="clarify-select-btn" class="btn small primary" type="button">Use suggestion</button><button id="clarify-dismiss-btn" class="icon-button" type="button" aria-label="Dismiss">×</button></div></div>
+    <div class="workspace-grid">
+      <section class="panel">
+        <div class="panel-head"><div><span class="section-kicker">Discover</span><h2>Find a government service</h2></div></div>
+        <div class="finder-controls"><label for="service-search">What service do you need?</label><div class="search-row"><input id="service-search" type="search" placeholder="e.g. birth certificate, NIC renewal, GRAMA..." autocomplete="off"><button id="clarify-btn" class="btn primary" type="button">Find service</button></div><div id="category-pills" class="category-pills"></div></div>
+        <div id="service-directory" class="service-directory"></div>
+        <div id="services-error-box" class="notice error" hidden><p id="services-error-text"></p><button id="retry-services-btn" class="btn secondary small" type="button">Retry</button></div>
+      </section>
+      <aside class="panel sticky-panel">
+        <div class="panel-head"><div><span class="section-kicker">Live checklist</span><h2 id="selected-service-title">Select a service</h2></div><span id="selected-service-category" class="tag"></span></div>
+        <div id="selected-service-office" class="office-note"></div><div id="checklist-items" class="checklist-items"></div>
+        <div class="steps-block"><h3>Visit steps</h3><ol id="service-steps"></ol></div><div id="service-next-steps" class="next-note"></div>
+        <button id="listen-service-btn" class="btn secondary full" type="button">Listen to guidance</button><a class="btn primary full" href="verify.html">Proceed to Form Check</a>
+      </aside>
+    </div>
+  </main>
+  <div id="portal-footer"></div><script src="app.js"></script>
+</body>
+</html>
