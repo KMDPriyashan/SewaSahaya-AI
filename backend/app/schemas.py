@@ -227,3 +227,18 @@ class FieldAssistResponse(GeminiFieldAssistOutput):
 
     field_id: str
     source: Literal["heuristic", "gemini"] = "heuristic"
+
+
+class ClarifyIntentRequest(BaseModel):
+    """Natural-language service clarification request."""
+
+    query: str = Field(min_length=1, max_length=500)
+    language: LanguageCode = "singlish"
+
+
+class ClarifyIntentResponse(BaseModel):
+    """Rule-based or AI-assisted service suggestion."""
+
+    suggested_service_id: str = ""
+    clarification_message: str = ""
+    matched_by: Literal["rules", "gemini", "none"] = "rules"
