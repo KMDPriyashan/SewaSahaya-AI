@@ -348,6 +348,452 @@
         "Look for legible applicant name, residential address, date, and purpose.",
         "Check whether Grama Niladhari seal/signature or Divisional Secretary counter-signature is present or still required."
       ]
+    },
+    {
+      "id": "birth-certificate-app",
+      "category": "Registrar General's Department",
+      "title": {
+        "sinhala": "උප්පැන්න සහතික අයදුම්පත",
+        "tamil": "பிறப்புச் சான்றிதழ் விண்ணப்பம்",
+        "singlish": "Birth Certificate Application"
+      },
+      "summary": {
+        "sinhala": "උප්පැන්න සහතිකය ලියාපදිංචි කිරීමට හෝ පිටපතක් ලබා ගැනීමට අවශ්‍ය සූදානම් ලැයිස්තුව.",
+        "tamil": "பிறப்புச் சான்றிதழைப் பதிவுசெய்ய அல்லது பிரதி பெறத் தேவையான தயாரிப்பு.",
+        "singlish": "Birth certificate register/duplicate copy eka ganna documents saha form checklist."
+      },
+      "office": {
+        "sinhala": "ප්‍රාදේශීය ලේකම් කාර්යාලය / දිස්ත්‍රික් රෙජිස්ට්‍රාර්",
+        "tamil": "பிரதேச செயலகம் / மாவட்ட பதிவாளர்",
+        "singlish": "Divisional Secretariat / District Registrar"
+      },
+      "checklist": [
+        {
+          "id": "b63-form",
+          "required": true,
+          "label": {
+            "sinhala": "පුරවන ලද B63 උප්පැන්න සහතික ආකෘතිය",
+            "tamil": "நிரப்பப்பட்ட B63 பிறப்புச் சான்றிதழ் படிவம்",
+            "singlish": "Filled B63 birth certificate application form"
+          }
+        },
+        {
+          "id": "parents-nic",
+          "required": true,
+          "label": {
+            "sinhala": "දෙමව්පියන්ගේ NIC පිටපත්",
+            "tamil": "பெற்றோர் NIC நகல்கள்",
+            "singlish": "Parents NIC copies"
+          }
+        },
+        {
+          "id": "birth-details",
+          "required": true,
+          "label": {
+            "sinhala": "උපන් දිනය සහ ස්ථානය සපුරාලන ලේඛන",
+            "tamil": "பிறந்த தேதி மற்றும் இடம் சான்று",
+            "singlish": "Birth date/place supporting details"
+          }
+        },
+        {
+          "id": "declaration",
+          "required": false,
+          "label": {
+            "sinhala": "අදාළ නම් ප්‍රකාශන හෝ අනු අත්සන",
+            "tamil": "தொடர்புள்ள உறுதிமொழி/மேலொப்பம்",
+            "singlish": "Declaration/countersignature if applicable"
+          }
+        }
+      ],
+      "steps": {
+        "sinhala": [
+          "සම්පූර්ණ නම, උපන් දිනය සහ ස්ථානය සූදානම් කරන්න.",
+          "B63 පුරවා දෙමව්පියන්ගේ ලේඛන සකසන්න.",
+          "ප්‍රාදේශීය ලේකම් කවුන්ටරයට භාර දෙන්න."
+        ],
+        "tamil": [
+          "முழுப் பெயர், பிறந்த தேதி மற்றும் இடத்தைத் தயார் செய்யுங்கள்.",
+          "B63 நிரப்பி பெற்றோர் ஆவணங்களைச் சேகரிக்கவும்.",
+          "பிரதேச செயலக கவுண்டரில் சமர்ப்பிக்கவும்."
+        ],
+        "singlish": [
+          "Full name, DOB and place of birth ready karaganna.",
+          "B63 fill karala parents documents check karanna.",
+          "Divisional Secretariat counter ekata submit karanna."
+        ]
+      },
+      "next_steps": {
+        "sinhala": "මුල් ලේඛන සහ අයදුම්පත රැගෙන දිස්ත්‍රික් ලියාපදිංචි කවුන්ටරයට යන්න.",
+        "tamil": "மூல ஆவணங்களுடன் மாவட்ட பதிவாளர் கவுண்டரை அணுகவும்.",
+        "singlish": "Original documents tika aragena District Registrar counter ekata yanna."
+      },
+      "visit_prep": {
+        "typical_hours": {
+          "sinhala": "සාමාන්‍යයෙන් සඳුදා-සිකුරාදා පෙ.ව. 8:30-ප.ව. 4:15",
+          "tamil": "பொதுவாக திங்கள்-வெள்ளி காலை 8:30-மாலை 4:15",
+          "singlish": "Usually Mon-Fri 8:30 AM-4:15 PM"
+        },
+        "fee_note": {
+          "sinhala": "සොයා ගැනීම හෝ පිටපත සඳහා ගාස්තු සමාන විය හැක—කවුන්ටරයෙන් තහවුරු කරන්න.",
+          "tamil": "தேடல் அல்லது பிரதி கட்டணம் மாறலாம்—கவுண்டரில் உறுதிப்படுத்தவும்.",
+          "singlish": "Search/copy fees vary—confirm exact amount at the counter."
+        },
+        "what_to_expect": {
+          "sinhala": [
+            "මුල් NIC සහ සහතික රැගෙන යන්න.",
+            "සියලු අත්සන් හා දිනය පරීක්ෂා කරන්න."
+          ],
+          "tamil": [
+            "மூல NIC மற்றும் சான்றுகளை கொண்டு செல்லுங்கள்.",
+            "அனைத்து கையொப்பங்களையும் தேதிகளையும் சரிபார்க்கவும்."
+          ],
+          "singlish": [
+            "Bring originals and copies.",
+            "Check signatures and dates."
+          ]
+        },
+        "disclaimer": {
+          "sinhala": "නිල වේලාවන් සහ ගාස්තු කාර්යාලයෙන් තහවුරු කරන්න.",
+          "tamil": "உத்தியோகபூர்வ நேரம் மற்றும் கட்டணத்தை அலுவலகத்தில் உறுதிப்படுத்தவும்.",
+          "singlish": "Confirm official hours and fees with the office."
+        }
+      },
+      "verification_hints": [
+        "Check names, birth date/place, parents' names and registration details.",
+        "Check applicant signature and date.",
+        "Check the Grama Niladhari or registrar certification area."
+      ]
+    },
+    {
+      "id": "marriage-certificate-app",
+      "category": "Registrar General's Department",
+      "title": {
+        "sinhala": "විවාහ සහතික අයදුම්පත",
+        "tamil": "திருமணச் சான்றிதழ் விண்ணப்பம்",
+        "singlish": "Marriage Certificate Application"
+      },
+      "summary": {
+        "sinhala": "විවාහ ලියාපදිංචි සහතිකය සඳහා අයදුම් කිරීමට සූදානම් කරගන්න.",
+        "tamil": "திருமணப் பதிவுச் சான்றிதழுக்கு விண்ணப்பிக்கத் தயாராகுங்கள்.",
+        "singlish": "Prepare documents for a marriage registration/certificate request."
+      },
+      "office": {
+        "sinhala": "දිස්ත්‍රික් රෙජිස්ට්‍රාර් / විවාහ ලියාපදිංචි කාර්යාලය",
+        "tamil": "மாவட்ட பதிவாளர் / திருமணப் பதிவாளர்",
+        "singlish": "District Registrar / Marriage Registrar"
+      },
+      "checklist": [
+        {
+          "id": "marriage-form",
+          "required": true,
+          "label": {
+            "sinhala": "පුරවන ලද විවාහ ලියාපදිංචි පත්‍රය",
+            "tamil": "நிரப்பப்பட்ட திருமணப் பதிவுப் படிவம்",
+            "singlish": "Completed marriage registration form"
+          }
+        },
+        {
+          "id": "party-nics",
+          "required": true,
+          "label": {
+            "sinhala": "විවාහකයන් දෙදෙනාගේ NIC",
+            "tamil": "இரு மணமக்களின் NIC",
+            "singlish": "NIC copies of both parties"
+          }
+        },
+        {
+          "id": "witness-nics",
+          "required": true,
+          "label": {
+            "sinhala": "සාක්ෂිකරුවන්ගේ NIC",
+            "tamil": "சாட்சிகளின் NIC",
+            "singlish": "Witness NIC copies"
+          }
+        },
+        {
+          "id": "photo",
+          "required": true,
+          "label": {
+            "sinhala": "අදාළ සමූහ/විවාහ ඡායාරූප",
+            "tamil": "தொடர்புள்ள திருமண புகைப்படம்",
+            "singlish": "Required marriage photographs"
+          }
+        }
+      ],
+      "steps": {
+        "sinhala": [
+          "පක්ෂයන්ගේ නම්, දෙමව්පියන්ගේ විස්තර සහ දිනය සකසන්න.",
+          "සාක්ෂිකරුවන් හා ආවරණ ලේඛන සූදානම් කරන්න.",
+          "රෙජිස්ට්‍රාර් කවුන්ටරයට භාර දෙන්න."
+        ],
+        "tamil": [
+          "இரு மணமக்களின் பெயர், பெற்றோர் மற்றும் தேதி விவரங்களைத் தயார் செய்யுங்கள்.",
+          "சாட்சிகள் மற்றும் ஆவணங்களைச் சேகரிக்கவும்.",
+          "பதிவாளர் கவுண்டரில் சமர்ப்பிக்கவும்."
+        ],
+        "singlish": [
+          "Both parties details, parents and date ready karaganna.",
+          "Witnesses and supporting documents confirm karaganna.",
+          "Submit at Registrar counter."
+        ]
+      },
+      "next_steps": {
+        "sinhala": "අවශ්‍ය දිනකට පෙර මුල් ලේඛන සහ සාක්ෂිකරුවන් කවුන්ටරයට රැගෙන යන්න.",
+        "tamil": "தேவையான நாளுக்கு முன் மூல ஆவணங்கள் மற்றும் சாட்சிகளுடன் செல்லுங்கள்.",
+        "singlish": "Bring originals and witnesses on the confirmed date."
+      },
+      "visit_prep": {
+        "typical_hours": {
+          "sinhala": "සාමාන්‍ය සඳුදා-සිකුරාදා, කවුන්ටර කාලයන් රෙජිස්ට්‍රාර් කාර්යාලයෙන් තහවුරු කරන්න.",
+          "tamil": "பொதுவாக திங்கள்-வெள்ளி; கவுண்டர் நேரத்தை உறுதிப்படுத்தவும்.",
+          "singlish": "Typically Mon-Fri; confirm registrar counter timing."
+        },
+        "fee_note": {
+          "sinhala": "විවාහ රෙජිස්ට්‍රාර් සහ සහතික ගාස්තු වෙනස් විය හැක.",
+          "tamil": "விழா பதிவு மற்றும் சான்றிதழ் கட்டணங்கள் மாறலாம்.",
+          "singlish": "Registration/certificate fees vary."
+        },
+        "what_to_expect": {
+          "sinhala": [
+            "පක්ෂ සහ සාක්ෂිකරුවන් එන්න.",
+            "මුල් NIC රැගෙන යන්න."
+          ],
+          "tamil": [
+            "மணமக்கள் மற்றும் சாட்சிகள் வர வேண்டும்.",
+            "மூல NIC கொண்டு செல்லுங்கள்."
+          ],
+          "singlish": [
+            "Both parties and witnesses should attend.",
+            "Bring original NICs."
+          ]
+        },
+        "disclaimer": {
+          "sinhala": "විවාහ රෙජිස්ට්‍රාර් කාර්යාලයෙන් නිල ලේඛන සහ කාල සීමා තහවුරු කරන්න.",
+          "tamil": "உத்தியோகபூர்வ ஆவணங்கள் மற்றும் நேரங்களை உறுதிப்படுத்தவும்.",
+          "singlish": "Confirm official documents and timings with the registrar."
+        }
+      },
+      "verification_hints": [
+        "Check both parties' names, dates, witness names/signatures and registrar stamp.",
+        "Check that marriage date and division are readable."
+      ]
+    },
+    {
+      "id": "death-certificate-app",
+      "category": "Registrar General's Department",
+      "title": {
+        "sinhala": "මරණ සහතික අයදුම්පත",
+        "tamil": "இறப்பு சான்றிதழ் விண்ணப்பம்",
+        "singlish": "Funeral / Death Certificate Application"
+      },
+      "summary": {
+        "sinhala": "මරණ ලියාපදිංචි සහතිකය හෝ පිටපතක් ලබා ගැනීමට සූදානම් කරගන්න.",
+        "tamil": "இறப்பு பதிவு/சான்றிதழ் பிரதி பெறத் தயாராகுங்கள்.",
+        "singlish": "Prepare the death registration/certificate copy request."
+      },
+      "office": {
+        "sinhala": "ප්‍රාදේශීය රෙජිස්ට්‍රාර් / දිස්ත්‍රික් රෙජිස්ට්‍රාර්",
+        "tamil": "பிரதேச/மாவட்ட பதிவாளர்",
+        "singlish": "Divisional / District Registrar"
+      },
+      "checklist": [
+        {
+          "id": "death-form",
+          "required": true,
+          "label": {
+            "sinhala": "පුරවන ලද මරණ ලියාපදිංචි ආකෘතිය",
+            "tamil": "நிரப்பப்பட்ட இறப்பு பதிவு படிவம்",
+            "singlish": "Completed death registration form"
+          }
+        },
+        {
+          "id": "medical-certificate",
+          "required": true,
+          "label": {
+            "sinhala": "වෛද්‍ය මරණ සහතිකය",
+            "tamil": "மருத்துவ இறப்பு சான்றிதழ்",
+            "singlish": "Medical death certificate"
+          }
+        },
+        {
+          "id": "informant-nic",
+          "required": true,
+          "label": {
+            "sinhala": "පරිවර්තකයාගේ NIC",
+            "tamil": "தகவல் தந்தவரின் NIC",
+            "singlish": "Informant NIC"
+          }
+        },
+        {
+          "id": "deceased-nic",
+          "required": false,
+          "label": {
+            "sinhala": "මියගිය අයගේ NIC (තිබේ නම්)",
+            "tamil": "இறந்தவரின் NIC (உண்டெனில்)",
+            "singlish": "Deceased NIC if available"
+          }
+        }
+      ],
+      "steps": {
+        "sinhala": [
+          "මරණ දිනය, ස්ථානය සහ වෛද්‍ය විස්තර සකසන්න.",
+          "ප්‍රකාශකයාගේ ලේඛන සූදානම් කරන්න.",
+          "අදාළ රෙජිස්ට්‍රාර් කවුන්ටරයට යන්න."
+        ],
+        "tamil": [
+          "இறப்பு தேதி, இடம் மற்றும் மருத்துவ விவரங்களைத் தயார் செய்யுங்கள்.",
+          "தகவல் தந்தவர் ஆவணங்களைச் சேகரிக்கவும்.",
+          "உரிய பதிவாளர் கவுண்டரை அணுகவும்."
+        ],
+        "singlish": [
+          "Death date/place and medical details ready karaganna.",
+          "Informant docs prepare karanna.",
+          "Go to relevant Registrar counter."
+        ]
+      },
+      "next_steps": {
+        "sinhala": "වෛද්‍ය සහතිකය සහ ප්‍රකාශකයාගේ NIC සමඟ රෙජිස්ට්‍රාර් කාර්යාලයට යන්න.",
+        "tamil": "மருத்துவ சான்றிதழ் மற்றும் NIC-யுடன் கவுண்டரை அணுகவும்.",
+        "singlish": "Bring medical certificate and informant NIC to the Registrar."
+      },
+      "visit_prep": {
+        "typical_hours": {
+          "sinhala": "අයදුම් කාර්යාල සාමාන්‍ය මහජන වේලාවන් මෙය කාර්යාලය අනුව වෙනස් වේ.",
+          "tamil": "அலுவலக பொதுநேரங்கள் இடத்திற்கு ஏற்ப மாறும்.",
+          "singlish": "Public office hours vary by Registrar."
+        },
+        "fee_note": {
+          "sinhala": "සංඛ්‍යාව සහ සේවා වර්ගයට ගාස්තු වෙනස් විය හැක.",
+          "tamil": "பிரதி எண்ணிக்கை மற்றும் சேவை வகைக்கு கட்டணம் மாறலாம்.",
+          "singlish": "Fee depends on copies and service type."
+        },
+        "what_to_expect": {
+          "sinhala": [
+            "වෛද්‍ය පත්‍රය සහ මුල් අත්සන් රැගෙන යන්න.",
+            "ප්‍රකාශකයා ලාභෙයි."
+          ],
+          "tamil": [
+            "மருத்துவ சான்றிதழ் மற்றும் கையொப்பங்களை கொண்டு செல்லுங்கள்.",
+            "தகவல் தந்தவர் வர வேண்டும்."
+          ],
+          "singlish": [
+            "Bring medical report and signatures.",
+            "Informant should attend."
+          ]
+        },
+        "disclaimer": {
+          "sinhala": "නිල ලේඛන අවශ්‍යතා රෙජිස්ට්‍රාර් කාර්යාලයෙන් තහවුරු කරන්න.",
+          "tamil": "உத்தியோகபூர்வ ஆவண தேவைகளை உறுதிப்படுத்தவும்.",
+          "singlish": "Confirm official document requirements."
+        }
+      },
+      "verification_hints": [
+        "Check deceased name, date/place of death, cause/medical certificate, informant details and signatures."
+      ]
+    },
+    {
+      "id": "appointment",
+      "category": "Appointments & General",
+      "title": {
+        "sinhala": "රාජ්‍ය කාර්යාල හමුවීම / පොදු ඉල්ලීම",
+        "tamil": "அரசு அலுவலக சந்திப்பு / பொதுக் கோரிக்கை",
+        "singlish": "Government Service Appointment / General Request"
+      },
+      "summary": {
+        "sinhala": "රාජ්‍ය කාර්යාල හමුවක් හෝ පොදු සේවා ඉල්ලීමක් සඳහා සූදානම්වන්න.",
+        "tamil": "அரசு அலுவலக சந்திப்பு அல்லது பொதுச் சேவை கோரிக்கைக்கு தயாராகுங்கள்.",
+        "singlish": "Prepare for a general government office appointment or request."
+      },
+      "office": {
+        "sinhala": "අදාළ රාජ්‍ය නිලධාරී කාර්යාලය",
+        "tamil": "தொடர்புடைய அரசு அலுவலகம்",
+        "singlish": "Relevant government office"
+      },
+      "checklist": [
+        {
+          "id": "request-letter",
+          "required": true,
+          "label": {
+            "sinhala": "ඉල්ලීමේ හේතුව සඳහන් ලිපිය හෝ ආකෘතිය",
+            "tamil": "கோரிக்கை காரணம் கொண்ட கடிதம்/படிவம்",
+            "singlish": "Request letter or form with purpose"
+          }
+        },
+        {
+          "id": "nic-copy",
+          "required": true,
+          "label": {
+            "sinhala": "NIC මුලක් සහ පිටපත",
+            "tamil": "NIC மூலமும் நகலும்",
+            "singlish": "Original NIC and copy"
+          }
+        },
+        {
+          "id": "supporting-proof",
+          "required": false,
+          "label": {
+            "sinhala": "අදාළ ආධාරක ලේඛන",
+            "tamil": "தொடர்புள்ள ஆதார ஆவணங்கள்",
+            "singlish": "Supporting documents for the request"
+          }
+        }
+      ],
+      "steps": {
+        "sinhala": [
+          "ඉල්ලීමේ හේතුව හා වසර/දිනය සකසන්න.",
+          "අදාළ ලේඛන සූදානම් කරන්න.",
+          "කවුන්ටර හමුව සඳහා පිටපත් රැගෙන යන්න."
+        ],
+        "tamil": [
+          "கோரிக்கை காரணம் மற்றும் தேதியைத் தயார் செய்யுங்கள்.",
+          "தொடர்புள்ள ஆவணங்களைச் சேகரிக்கவும்.",
+          "சந்திப்பு கவுண்டருக்கு நகலுடன் செல்லுங்கள்."
+        ],
+        "singlish": [
+          "Write purpose and requested date.",
+          "Prepare supporting documents.",
+          "Bring originals and copies to the counter."
+        ]
+      },
+      "next_steps": {
+        "sinhala": "කාර්යාල කාලය තහවුරු කර අදාළ මුල් ලේඛන රැගෙන යන්න.",
+        "tamil": "அலுவலக நேரத்தை உறுதி செய்து மூல ஆவணங்களுடன் செல்லுங்கள்.",
+        "singlish": "Confirm office hours and bring originals."
+      },
+      "visit_prep": {
+        "typical_hours": {
+          "sinhala": "කාර්යාලයක් අනුව වෙනස්—පෙ.ව. 8:30 සිට ප.ව. 4:00 ලෙස තහවුරු කරන්න.",
+          "tamil": "அலுவலகத்திற்கு ஏற்ப மாறும்—காலை 8:30 முதல் மாலை 4 வரை உறுதிப்படுத்தவும்.",
+          "singlish": "Varies by office—confirm public counter timing."
+        },
+        "fee_note": {
+          "sinhala": "අයදුම්පත් ගාස්තුව හෝ මුද්දර ගාස්තු කාර්යාලය අනුව වෙනස් විය හැක.",
+          "tamil": "படிவம்/முத்திரை கட்டணம் அலுவலகத்திற்கு ஏற்ப மாறும்.",
+          "singlish": "Form/stamp fees vary by office."
+        },
+        "what_to_expect": {
+          "sinhala": [
+            "ඉල්ලීමේ සංක්ෂිප්ත සාරාංශයක් සූදානම් කරන්න.",
+            "දුරකථන අංක සහ යොමු අංක සටහන් කරගන්න."
+          ],
+          "tamil": [
+            "கோரிக்கையின் சுருக்கத்தை தயார் செய்யுங்கள்.",
+            "தொலைபேசி மற்றும் குறிப்பு எண்ணை எழுதுங்கள்."
+          ],
+          "singlish": [
+            "Prepare a short summary of the request.",
+            "Note phone and reference numbers."
+          ]
+        },
+        "disclaimer": {
+          "sinhala": "නිල නියෝග කාර්යාලයෙන් තහවුරු කරගන්න.",
+          "tamil": "உத்தியோகபூர்வ வழிமுறைகளை உறுதிப்படுத்தவும்.",
+          "singlish": "Confirm official instructions directly."
+        }
+      },
+      "verification_hints": [
+        "Check the request purpose, applicant name/NIC, date, signature and required supporting documents."
+      ]
     }
   ],
   "guided_forms": [
