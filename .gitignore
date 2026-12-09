@@ -16,3 +16,9 @@ backend/.env
 Thumbs.db
 .vscode/
 .idea/
+
+# Local runtime and temporary files
+*.tmp
+*.bak
+*.log
+.pytest_cache/
