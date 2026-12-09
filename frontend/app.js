@@ -3,20 +3,34 @@ const STORAGE = {
   language: "sewasahaya.language",
   service: "sewasahaya.selectedServiceId",
   clarification: "sewasahaya.clarification",
+  clarificationSuggestion: "sewasahaya.clarificationSuggestion",
   verification: "sewasahaya.verificationResult",
   guidedForm: "sewasahaya.guidedFormId",
   guidedValues: "sewasahaya.guidedValues",
+  guidedDrafts: "sewasahaya.guidedFormDrafts",
 };
+
+function safeJsonParse(raw, fallback) {
+  try { return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
+}
+
+const storedGuidedDrafts = safeJsonParse(localStorage.getItem(STORAGE.guidedDrafts), {});
+const legacyGuidedValues = safeJsonParse(localStorage.getItem(STORAGE.guidedValues), {});
 
 const state = {
   language: localStorage.getItem(STORAGE.language) || "singlish",
   services: [],
   selectedServiceId: localStorage.getItem(STORAGE.service) || "",
-  verification: JSON.parse(localStorage.getItem(STORAGE.verification) || "null"),
-  clarification: JSON.parse(localStorage.getItem(STORAGE.clarification) || "null"),
+  verification: safeJsonParse(localStorage.getItem(STORAGE.verification), null),
+  clarification: safeJsonParse(
+    localStorage.getItem(STORAGE.clarificationSuggestion) ||
+      localStorage.getItem(STORAGE.clarification),
+    null
+  ),
   guidedForms: [],
   guidedFormId: localStorage.getItem(STORAGE.guidedForm) || "",
-  guidedValues: JSON.parse(localStorage.getItem(STORAGE.guidedValues) || "{}"),
+  guidedDrafts: storedGuidedDrafts && typeof storedGuidedDrafts === "object" ? storedGuidedDrafts : {},
+  guidedValues: legacyGuidedValues && typeof legacyGuidedValues === "object" ? legacyGuidedValues : {},
   selectedFile: null,
   previewUrl: null,
 };
@@ -89,8 +103,16 @@ function buildPortalChrome() {
     const query = document.getElementById("global-search-input").value.trim();
     if (!query) return;
     save(STORAGE.clarification, { query, fromGlobalSearch: true });
-    const guidedWords = /birth|marriage|death|nic|appointment|b63|certificate|uppanna|uppenna|pirappu/i.test(query);
-    location.href = guidedWords ? "guided-forms.html" : "checklist.html";
+    save(STORAGE.clarificationSuggestion, { query, fromGlobalSearch: true });
+    const guidedMatch = /birth|marriage|death|nic|appointment|b63|certificate|uppanna|uppenna|pirappu/i.test(query);
+    if (guidedMatch) {
+      if (/birth|b63|uppenna/i.test(query)) save(STORAGE.guidedForm, "birth-certificate-app");
+      else if (/marriage/i.test(query)) save(STORAGE.guidedForm, "marriage-certificate-app");
+      else if (/death|funeral/i.test(query)) save(STORAGE.guidedForm, "death-certificate-app");
+      else if (/nic/i.test(query)) save(STORAGE.guidedForm, "nic-application");
+      else if (/appointment/i.test(query)) save(STORAGE.guidedForm, "appointment");
+    }
+    location.href = guidedMatch ? "guided-forms.html" : "checklist.html";
   });
 }
 
@@ -133,6 +155,19 @@ function initHome() {
       const serviceId = card.dataset.service;
       save(STORAGE.service, serviceId);
       state.selectedServiceId = serviceId;
+      const guidedMapping = {
+        "birth-certificate-app": "birth-certificate-app",
+        "marriage-certificate-app": "marriage-certificate-app",
+        "death-certificate-app": "death-certificate-app",
+        "nic-application": "nic-application",
+        "appointment": "appointment",
+      };
+      if (guidedMapping[serviceId]) {
+        save(STORAGE.guidedForm, guidedMapping[serviceId]);
+      }
+      if (card.dataset.target === "guided-forms.html" || card.dataset.target === "prep.html") {
+        save(STORAGE.clarificationSuggestion, { suggested_service_id: serviceId });
+      }
       location.href = card.dataset.target || "checklist.html";
     });
   });
@@ -215,6 +250,7 @@ function initChecklist() {
           clarifyMessage.textContent = data.clarification_message || data.message || "A matching government service was identified.";
           clarifySelect.dataset.serviceId = suggestedId;
           save(STORAGE.clarification, { suggested_service_id: suggestedId, message: clarifyMessage.textContent });
+          save(STORAGE.clarificationSuggestion, { suggested_service_id: suggestedId, message: clarifyMessage.textContent });
           return;
         }
       }
@@ -238,6 +274,40 @@ function initChecklist() {
     clarifyBanner.hidden = true;
   });
   document.getElementById("clarify-dismiss-btn").addEventListener("click", () => { clarifyBanner.hidden = true; });
+  const voiceButton = document.getElementById("voice-search-btn");
+  const voiceStatus = document.getElementById("voice-search-status");
+  if (voiceButton) {
+    voiceButton.addEventListener("click", () => {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        voiceStatus.textContent = "Voice search is not supported by this browser. Please type your request.";
+        voiceStatus.hidden = false;
+        return;
+      }
+      const recognition = new SpeechRecognition();
+      recognition.lang = state.language === "sinhala" ? "si-LK" : state.language === "tamil" ? "ta-LK" : "en-LK";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      recognition.onstart = () => {
+        voiceStatus.textContent = "Listening...";
+        voiceStatus.hidden = false;
+        voiceButton.disabled = true;
+      };
+      recognition.onresult = event => {
+        const transcript = event.results[0][0].transcript;
+        search.value = transcript;
+        clarify();
+      };
+      recognition.onerror = () => {
+        voiceStatus.textContent = "Voice search could not start. Please type your request.";
+        voiceStatus.hidden = false;
+      };
+      recognition.onend = () => {
+        voiceButton.disabled = false;
+      };
+      recognition.start();
+    });
+  }
   document.getElementById("listen-service-btn").addEventListener("click", () => {
     const service = getService(state.selectedServiceId);
     if (!service || !("speechSynthesis" in window)) return;
@@ -259,8 +329,20 @@ async function initVerify() {
   select.innerHTML = state.services.map(service =>
     `<option value="${service.id}">${escapeHtml(localized(service.title))}</option>`
   ).join("");
-  if (state.selectedServiceId) select.value = state.selectedServiceId;
-  select.addEventListener("change", () => { state.selectedServiceId = select.value; save(STORAGE.service, select.value); });
+  if (state.selectedServiceId && state.services.some(service => service.id === state.selectedServiceId)) {
+    select.value = state.selectedServiceId;
+  } else if (select.options.length) {
+    state.selectedServiceId = select.value;
+    save(STORAGE.service, state.selectedServiceId);
+  }
+  select.addEventListener("change", () => {
+    state.selectedServiceId = select.value;
+    save(STORAGE.service, select.value);
+    state.verification = null;
+    save(STORAGE.verification, null);
+    document.getElementById("result-placeholder").hidden = false;
+    document.getElementById("result-container").hidden = true;
+  });
 
   const input = document.getElementById("document-input");
   const dropZone = document.getElementById("drop-zone");
@@ -367,13 +449,35 @@ function initPrep() {
   document.getElementById("readiness-footer-note").textContent = "Final requirements and approval rest with the relevant government officer.";
 
   document.getElementById("copy-summary-btn").addEventListener("click", async () => {
+    const copyButton = document.getElementById("copy-summary-btn");
+    copyButton.disabled = true;
     const text = ["SewaSahaya AI - Counter Readiness", document.getElementById("prep-service-title").textContent,
       "Fix or bring:", ...Array.from(document.querySelectorAll("#readiness-fix-list li")).map(li => `- ${li.textContent}`),
       "Checklist:", ...Array.from(document.querySelectorAll("#readiness-checklist-list li")).map(li => `- ${li.textContent}`)].join("\n");
-    try { await navigator.clipboard.writeText(text); } catch {
-      const textarea = document.createElement("textarea"); textarea.value = text; document.body.appendChild(textarea); textarea.select(); document.execCommand("copy"); textarea.remove();
+    let copied = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+      else throw new Error("Clipboard unavailable");
+      copied = true;
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      copied = document.execCommand("copy");
+      textarea.remove();
     }
-    const feedback = document.getElementById("copy-feedback"); feedback.textContent = "Readiness summary copied."; feedback.hidden = false;
+    const feedback = document.getElementById("copy-feedback");
+    feedback.textContent = copied ? "Readiness summary copied!" : "Copy unavailable. Use the Print Summary button.";
+    feedback.hidden = false;
+    if (copied) document.getElementById("copy-summary-label").textContent = "Copied!";
+    copyButton.disabled = false;
+    setTimeout(() => {
+      document.getElementById("copy-summary-label").textContent = "Copy Summary";
+    }, 1800);
   });
   document.getElementById("print-summary-btn").addEventListener("click", () => window.print());
 }
@@ -429,7 +533,10 @@ async function initGuidedForms() {
   renderDirectory();
 
   document.getElementById("gf-clear-btn").addEventListener("click", () => {
-    state.guidedValues = {}; save(STORAGE.guidedValues, {});
+    state.guidedValues = {};
+    state.guidedDrafts[state.guidedFormId || ""] = {};
+    save(STORAGE.guidedValues, {});
+    save(STORAGE.guidedDrafts, state.guidedDrafts);
     if (state.guidedFormId) selectGuidedForm(state.guidedFormId);
   });
   document.getElementById("gf-dynamic-form").addEventListener("submit", event => {
@@ -438,7 +545,25 @@ async function initGuidedForms() {
   });
   document.getElementById("gf-copy-btn").addEventListener("click", async () => {
     const text = Array.from(document.querySelectorAll(".summary-row")).map(row => `${row.querySelector("strong").textContent}: ${row.querySelector("span").textContent}`).join("\n");
-    try { await navigator.clipboard.writeText(text); } catch {}
+    const button = document.getElementById("gf-copy-btn");
+    let copied = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+      else throw new Error("Clipboard unavailable");
+      copied = true;
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      copied = document.execCommand("copy");
+      textarea.remove();
+    }
+    const original = button.textContent;
+    button.textContent = copied ? "Copied!" : "Copy unavailable";
+    setTimeout(() => { button.textContent = original; }, 1800);
   });
   document.getElementById("gf-print-btn").addEventListener("click", () => window.print());
 }
@@ -490,6 +615,12 @@ async function assistGuidedField(form, field, value) {
 function selectGuidedForm(formId) {
   state.guidedFormId = formId;
   save(STORAGE.guidedForm, formId);
+  if (!state.guidedDrafts || typeof state.guidedDrafts !== "object") state.guidedDrafts = {};
+  if (!state.guidedDrafts[formId]) {
+    const legacyHasValues = Object.keys(state.guidedValues || {}).length > 0;
+    state.guidedDrafts[formId] = legacyHasValues ? state.guidedValues : {};
+  }
+  state.guidedValues = state.guidedDrafts[formId] || {};
   const form = state.guidedForms.find(f => f.id === formId);
   if (!form) return;
   document.getElementById("gf-editor-panel").hidden = false;
@@ -524,7 +655,9 @@ function selectGuidedForm(formId) {
     const update = (event) => {
       const value = event.target.value;
       state.guidedValues[field.id] = value;
+      state.guidedDrafts[state.guidedFormId] = state.guidedValues;
       save(STORAGE.guidedValues, state.guidedValues);
+      save(STORAGE.guidedDrafts, state.guidedDrafts);
       const local = validateLocal(field, value);
       input.className = local.status; feedback.className = `gf-feedback ${local.status}`; feedback.textContent = local.message;
       renderGuidedSummary();
