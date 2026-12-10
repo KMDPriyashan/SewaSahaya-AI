@@ -90,6 +90,9 @@ function buildPortalChrome() {
 
   document.querySelectorAll(".lang-btn").forEach(button => {
     button.addEventListener("click", () => {
+      if (page === "home") {
+        return;
+      }
       state.language = button.dataset.language;
       save(STORAGE.language, state.language);
       document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b === button));
