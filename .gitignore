@@ -8,6 +8,7 @@ env/
 
 # Environment variables & secrets
 .env
+.env.example
 backend/.env
 *.local
 
