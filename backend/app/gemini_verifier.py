@@ -6,7 +6,6 @@ import logging
 import os
 from typing import Any
 
-from fastapi import HTTPException
 from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types
@@ -61,6 +60,78 @@ DEFAULT_DISCLAIMERS: dict[LanguageCode, str] = {
 def get_gemini_api_key() -> str:
     """Read GEMINI_API_KEY from the environment."""
     return os.getenv("GEMINI_API_KEY", "").strip()
+
+
+def build_local_verification_fallback(
+    service: dict[str, Any],
+    language: LanguageCode,
+    reason: str = "unavailable",
+) -> GeminiVerificationOutput:
+    """Build a structured, privacy-safe result when Gemini cannot verify the image."""
+    checklist = [
+        item["label"].get(language) or item["label"].get("singlish") or item["id"]
+        for item in service.get("checklist", [])
+        if item.get("required")
+    ]
+    service_title = (
+        service.get("title", {}).get(language)
+        or service.get("title", {}).get("singlish")
+        or "selected government service"
+    )
+
+    copy = {
+        "sinhala": {
+            "confidence": (
+                "Gemini පරීක්ෂණය දැනට ලබා ගත නොහැකි නිසා මෙම ප්‍රතිඵලය "
+                "ලේඛන පරීක්ෂණ මත පදනම් වූ ආදේශිත මගපෙන්වීමකි."
+            ),
+            "issues": (
+                "වෙබ් පින්තූර ආකෘතිය හෝ අත්සන්/හිස් කොටු ස්වයංක්‍රීයව "
+                "කියවා තහවුරු කිරීමට Gemini සබැඳුම නොමැත."
+            ),
+            "next": "පින්තූරය පැහැදිලි ලෙස පරීක්ෂා කර අදාළ මුල් ලේඛන සහ අත්සන් සකස් කරන්න.",
+            "disclaimer": "මෙය AI පූර්ව පරීක්ෂණයක් නොවන ස්ථානීය සූදානම් මගපෙන්වීමකි. අවසාන අනුමැතිය නිලධාරියා සතුය.",
+        },
+        "tamil": {
+            "confidence": (
+                "Gemini சரிபார்ப்பு தற்போது கிடைக்காததால், இந்த முடிவு "
+                "சேவைப் பட்டியல் அடிப்படையிலான வழிகாட்டலாகும்."
+            ),
+            "issues": "படம், விரைவு கையொப்பங்கள் அல்லது காலியான பகுதிகளை தானாகச் சரிபார்க்க Gemini சேவை கிடைக்கவில்லை.",
+            "next": "படத்தை தெளிவாகப் பார்த்து மூல ஆவணங்கள் மற்றும் தேவையான கையொப்பங்களை தயார்செய்யுங்கள்.",
+            "disclaimer": "இது AI பூர்வ சரிபார்ப்பு அல்ல. இறுதி அங்கீகாரம் தொடர்புடைய அதிகாரிக்கு உரியது.",
+        },
+        "singlish": {
+            "confidence": (
+                "Gemini document vision is temporarily unavailable, so this "
+                "result is a safe checklist-based preparation fallback."
+            ),
+            "issues": (
+                "The uploaded image could not be automatically inspected. "
+                "Manually check signatures, dates, filled fields and form clarity."
+            ),
+            "next": (
+                f"Review the {service_title} documents, bring originals and clear copies, "
+                "and confirm any missing signatures or dates before visiting."
+            ),
+            "disclaimer": (
+                "This is local preparation guidance, not an official AI document approval. "
+                "Final approval rests with the relevant government officer."
+            ),
+        },
+    }[language]
+
+    return GeminiVerificationOutput(
+        overall_status="needs_attention",
+        confidence_note=copy["confidence"],
+        verified_items=[
+            "The document image was received and the request completed securely."
+        ] if language == "singlish" else [],
+        missing_or_incorrect_items=[copy["issues"]],
+        missing_supporting_documents=checklist,
+        next_steps_summary=copy["next"],
+        disclaimer=copy["disclaimer"],
+    )
 
 
 def _build_prompt(service: dict[str, Any], language: LanguageCode) -> str:
@@ -153,13 +224,11 @@ async def verify_document_with_gemini(
     """
     api_key = get_gemini_api_key()
     if not api_key:
-        raise HTTPException(
-            status_code=503,
-            detail=(
-                "Gemini AI verification is not configured on the server. "
-                "Set GEMINI_API_KEY in backend/.env and restart the server."
-            ),
+        logger.info(
+            "Using local verification fallback (service_id=%s, reason=missing_key)",
+            service["id"],
         )
+        return build_local_verification_fallback(service, language, "missing_key")
 
     prompt = _build_prompt(service=service, language=language)
     logger.info(
@@ -186,10 +255,8 @@ async def verify_document_with_gemini(
             service["id"],
             language,
         )
-        raise HTTPException(
-            status_code=504,
-            detail="Document verification timed out. Please try again with a clear image.",
-        ) from exc
+        del exc
+        return build_local_verification_fallback(service, language, "timeout")
     except genai_errors.APIError as exc:
         status_code = getattr(exc, "code", None)
         logger.warning(
@@ -197,39 +264,23 @@ async def verify_document_with_gemini(
             service["id"],
             status_code,
         )
-        if status_code in (401, 403):
-            raise HTTPException(
-                status_code=502,
-                detail="Gemini API authentication failed. Please check GEMINI_API_KEY in backend/.env.",
-            ) from exc
-        if status_code == 429:
-            raise HTTPException(
-                status_code=429,
-                detail="Gemini API rate limit reached. Please wait a moment and try again.",
-            ) from exc
-        raise HTTPException(
-            status_code=502,
-            detail="Gemini verification service returned an upstream error. Please try again shortly.",
-        ) from exc
+        del exc
+        return build_local_verification_fallback(service, language, "api_error")
     except (ValidationError, ValueError) as exc:
         logger.warning(
             "Invalid structured output from Gemini (service_id=%s)",
             service["id"],
         )
-        raise HTTPException(
-            status_code=502,
-            detail="Could not parse structured verification output from Gemini. Please try again.",
-        ) from exc
+        del exc
+        return build_local_verification_fallback(service, language, "invalid_output")
     except Exception as exc:
         logger.error(
             "Unexpected verification failure (service_id=%s, error_type=%s)",
             service["id"],
             type(exc).__name__,
         )
-        raise HTTPException(
-            status_code=500,
-            detail="An unexpected server error occurred during document verification.",
-        ) from exc
+        del exc
+        return build_local_verification_fallback(service, language, "unexpected")
 
     # Ensure Responsible AI disclaimer is always present and clear.
     if not result.disclaimer.strip():
