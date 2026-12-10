@@ -23,6 +23,8 @@ button,a{touch-action:manipulation}
 .live-status .status-dot{width:7px;height:7px;border-radius:50%;background:#65d6a6;box-shadow:0 0 0 3px rgba(101,214,166,.12)}
 .lang-btn{border:0;background:transparent;color:#dff3ec;padding:5px 7px;border-radius:6px;cursor:pointer}
 .lang-btn.active{background:white;color:var(--emerald-dark);font-weight:800}
+body[data-page="home"] .lang-switcher{pointer-events:none}
+body[data-page="home"] .lang-btn{opacity:.72}
 .main-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.98);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
 .header-inner{min-height:74px;display:grid;grid-template-columns:auto minmax(260px,1fr) auto;align-items:center;gap:24px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none}.brand-mark{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,var(--emerald),#16866c);color:white;font-weight:900;letter-spacing:-1px}.brand-copy{display:flex;flex-direction:column}.brand-copy strong{font-size:1.08rem}.brand-copy small{color:var(--muted);font-size:.72rem}
